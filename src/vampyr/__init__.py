@@ -2,6 +2,7 @@
 
 from ._vampyr import *
 from .environ import _set_mwfilters_path
+from .kain import KAIN
 
 __version__ = _vampyr.__version__
 __doc__ = _vampyr.__doc__
