@@ -69,6 +69,13 @@ template <int D> void gaussians(pybind11::module &m) {
              "alpha"_a = 1.0,
              "position"_a = Coord<D>{},
              "poly_exponent"_a = std::array<int, D>{})
+        .def(py::init<const std::array<double, D> &, double, const Coord<D> &, const std::array<int, D> &>(),
+             "beta"_a,
+             "alpha"_a = 1.0,
+             "position"_a = Coord<D>{},
+             "poly_exponent"_a = std::array<int, D>{},
+             "Gaussian with one exponent per direction, beta = [beta_0, ..., beta_{d-1}]. "
+             "A zero exponent makes the function constant in that direction (squaredNorm then raises).")
         .def(
             "differentiate",
             [](const GaussFunc<D> &gauss, int dir) { return gauss.differentiate(dir).asGaussExp(); },

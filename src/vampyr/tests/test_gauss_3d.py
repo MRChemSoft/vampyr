@@ -1,5 +1,6 @@
 import numpy as np
 import pytest
+from scipy.special import erf
 
 from vampyr import vampyr3d as vp
 
@@ -127,3 +128,36 @@ def test_GaussExpDerivative():
     dfexp = fexp.differentiate(dir=2)
     ref = df0(r2) + df1(r2)
     assert dfexp(r2) == pytest.approx(ref, rel=numprec)
+
+
+def test_GaussFuncAnisotropic():
+    beta = [0.5, 2.0, 3.0]
+    r0 = [0.1, -0.2, 0.3]
+    f = vp.GaussFunc(beta=beta, alpha=1.5, position=r0)
+    assert [f.exp(d) for d in range(3)] == beta
+    r = [0.4, 0.1, -0.2]
+    ref = 1.5 * np.exp(-sum(b * (x - x0) ** 2 for b, x, x0 in zip(beta, r, r0)))
+    assert f(r) == pytest.approx(ref, rel=numprec)
+    assert f.squaredNorm() == pytest.approx(1.5**2 * np.prod([np.sqrt(np.pi / (2 * b)) for b in beta]), rel=numprec)
+
+
+def test_GaussFuncZeroExponent():
+    # constant along x: exp(-g (y^2 + z^2)), projected on [-8, 8]^3
+    g = 0.7
+    r0 = [0.4, 0.25, -0.5]
+    f = vp.GaussFunc(beta=[0.0, g, g], alpha=1.0, position=r0)
+    with pytest.raises(RuntimeError):
+        f.squaredNorm()
+    world = vp.BoundingBox(scale=-3, corner=[-1, -1, -1], nboxes=[2, 2, 2])
+    mra = vp.MultiResolutionAnalysis(box=world, order=7)
+    tree = vp.FunctionTree(mra)
+    vp.advanced.build_grid(out=tree, inp=f)
+    vp.advanced.project(prec=1.0e-6, out=tree, inp=f)
+    for r in ([7.9, 0.3, -0.6], [-7.9, 1.0, 0.2], [0.0, 0.0, 0.0]):
+        ref = np.exp(-g * ((r[1] - r0[1]) ** 2 + (r[2] - r0[2]) ** 2))
+        assert tree(r) == pytest.approx(ref, abs=1.0e-5)
+
+    def I(a, y0, L=8.0):
+        return 0.5 * np.sqrt(np.pi / a) * (erf(np.sqrt(a) * (L - y0)) + erf(np.sqrt(a) * (L + y0)))
+
+    assert tree.integrate() == pytest.approx(16.0 * I(g, r0[1]) * I(g, r0[2]), rel=1.0e-6)
