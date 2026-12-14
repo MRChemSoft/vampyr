@@ -85,7 +85,7 @@ def test_history_is_capped_and_cleared():
     for _ in range(6):
         f = G(x) - x
         x = x + kain.accelerate(x, f)
-    # the oldest iteration is dropped as soon as it has been used for the last time
+    # history - 1 iterations are kept between calls
     assert len(kain) == 2
     kain.clear()
     assert len(kain) == 0
@@ -94,7 +94,7 @@ def test_history_is_capped_and_cleared():
 
 
 def reference_steps(X, F, separate):
-    """Reference KAIN step, built from difference trees as in MRChem."""
+    """Reference KAIN steps, built from difference trees as in MRChem."""
     m, n = len(X) - 1, len(X[-1])
     systems = []
     for k in range(n):
@@ -157,6 +157,40 @@ def test_real_guess_for_complex_problem():
     assert (iterates[0] - iterates[1]).norm() < 1.0e-10 * iterates[1].norm()
 
 
+class Pair:
+    """Two trees with only + and * defined, like a spinor class built on trees."""
+
+    def __init__(self, a, b):
+        self.a, self.b = a, b
+
+    def __add__(self, other):
+        return Pair(self.a + other.a, self.b + other.b)
+
+    def __mul__(self, c):
+        return Pair(self.a * c, self.b * c)
+
+
+def test_custom_type_matches_list_of_trees():
+    """A type with its own inner product and no copy method, copied as f * 1.0."""
+
+    def G2(u, v):
+        return (g * u).crop(prec) + v * 0.05 + b, (g * v).crop(prec) + u * 0.05 + h
+
+    on_pair = KAIN(history=4, inner=lambda p, q: vp.dot(p.a, q.a) + vp.dot(p.b, q.b))
+    on_list = KAIN(history=4)
+    u, v = P(lambda r: 0.0), P(lambda r: 0.0)
+    for _ in range(5):
+        gu, gv = G2(u, v)
+        fu, fv = gu - u, gv - v
+        x = Pair(u.deepCopy(), v.deepCopy())
+        step = on_pair.accelerate(x, Pair(fu, fv))
+        x.a.normalize()  # an in-place change after the call must not reach the history
+        reference = on_list.accelerate([u, v], [fu, fv])
+        assert (step.a - reference[0]).norm() < 1.0e-10 * reference[0].norm()
+        assert (step.b - reference[1]).norm() < 1.0e-10 * reference[1].norm()
+        u, v = u + reference[0], v + reference[1]
+
+
 def test_history_is_copied():
     """In-place changes by the caller after accelerate() must not reach the history."""
     kept, aliased = KAIN(history=3), KAIN(history=3)
@@ -203,7 +237,7 @@ def test_complex_antilinear_map():
 
 
 def test_complex_coefficients_option():
-    """On a complex-linear map the complex-coefficient model is exact as well."""
+    """On a holomorphic map, complex coefficients converge as well."""
     bc = Pc(lambda r: complex(b_fn(r[0]), b_fn(r[0])))
 
     def Gh(z):
@@ -260,7 +294,7 @@ def test_bad_input():
 
 
 def test_numpy_arrays_krylov_property():
-    """Affine map in R^n: KAIN with full history converges in n + 1 steps or less."""
+    """Affine map in R^n: KAIN with full history converges in n + 1 steps or fewer."""
     rng = np.random.default_rng(0)
     n = 20
     M = rng.standard_normal((n, n))

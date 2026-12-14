@@ -1,6 +1,5 @@
 """Krylov-accelerated inexact Newton (KAIN) for fixed-point iterations on trees."""
 
-import copy as _copy
 from functools import reduce
 
 import numpy as np
@@ -52,18 +51,19 @@ def _combine(terms):
             return module.sum(terms)
         except TypeError:  # complex coefficients on real trees
             pass
-    # mixed real and complex trees (a real guess, complex updates), arrays
+    # numpy arrays, or real and complex trees mixed (a real guess, complex updates)
     return reduce(
         lambda total, t: total + t[1] * t[0], terms[1:], terms[0][1] * terms[0][0]
     )
 
 
 def _copy_function(f):
+    """Independent copy: ``deepCopy()`` or ``copy()`` if f has one, else ``f * 1.0``."""
     if hasattr(f, "deepCopy"):
         return f.deepCopy()
     if hasattr(f, "copy"):
         return f.copy()
-    return _copy.deepcopy(f)
+    return f * 1.0
 
 
 def _is_sequence(x):
@@ -77,7 +77,7 @@ class KAIN:
 
     KAIN (R. J. Harrison, J. Comput. Chem. 25, 328 (2004)) accelerates an iteration
     ``x <- x + f(x)``, where ``f`` is the update from one step of a fixed-point map,
-    for instance one Helmholtz step of an SCF or a linear-response equation. It keeps
+    for instance one Helmholtz step of an SCF or a linear-response equation. It uses
     the iterates ``x_i`` and updates ``f_i`` of the last ``history`` iterations (``m``
     is the newest), finds the coefficients ``c_j`` from the Galerkin condition ::
 
@@ -87,18 +87,18 @@ class KAIN:
 
         f_m + sum_j c_j [(x_j - x_m) + (f_j - f_m)]
 
-    That is a Newton step inside the span of the differences ``x_i - x_m``, with the
-    Jacobian taken from how the updates changed, and the plain step ``f_m`` outside it.
-    The algorithm and the meaning of ``history`` are those of MRChem's ``KAIN`` class
-    (``history=5`` is MRChem's ``kain = 5``).
+    The term ``sum_j c_j (x_j - x_m)`` is a Newton step within the span of the
+    differences ``x_i - x_m``, with the Jacobian estimated from the differences of the
+    updates; the remaining terms are the update predicted after that step, which the
+    Galerkin condition makes orthogonal to the span. The algorithm and the meaning of
+    ``history`` are those of MRChem's ``KAIN`` class (``history=5`` is MRChem's
+    ``kain = 5``), except that the coefficients are real by default.
 
     KAIN pays off when each iteration is expensive and convergence is held back by a
-    few slow modes: SCF and response iterations, or a self-consistent reaction field.
-    It does not change the fixed point, only how fast it is reached. No difference
-    functions are built: each call computes ``2 * history - 1`` inner products per
-    function, reusing the earlier ones, and one sum of trees per function. Between
-    calls ``history - 1`` iterations are kept, ``2 * (history - 1)`` copies of the
-    functions; the oldest one is dropped as soon as it has been used for the last time.
+    few slow modes, as in SCF and response calculations or a self-consistent reaction
+    field. A call computes at most ``2 * history - 1`` new inner products and one sum
+    of trees per function, and between calls ``history - 1`` iterations are kept, that
+    is ``2 * (history - 1)`` copies of the functions.
 
     Works with ``FunctionTree`` and ``ComplexFunctionTree`` in any dimension, and with
     anything else that supports ``+``, multiplication by a scalar and an inner product
@@ -110,20 +110,21 @@ class KAIN:
         Number of iterations used, including the newest. The Krylov subspace has
         ``history - 1`` directions; ``history=1`` gives the plain iteration.
     complex_coefficients : bool
-        Solve the Galerkin condition over the complex numbers. By default the real part
-        of the inner products is used, which treats complex functions as a real vector
-        space. That is the consistent choice whenever the map depends on the complex
-        conjugate of the functions, as any SCF or response with complex orbitals does
-        through the density and exchange; complex coefficients assume the map is
-        complex-linear. Makes no difference for real functions.
+        Solve the Galerkin condition over the complex numbers, as MRChem does. By
+        default the real part of the inner products is used, which treats complex
+        functions as a real vector space. That is the consistent choice when the map
+        depends on the complex conjugate of the functions, as SCF and response maps
+        with complex orbitals do through the density and exchange; complex
+        coefficients assume a holomorphic map. Makes no difference for real functions.
     separate : bool
         Solve one Galerkin system per function instead of one shared by all of them
-        (MRChem's ``sepOrbitals``). Shared coefficients see the coupling between the
-        functions through the potential and the orthonormalization, and are what
-        MRChem uses. Separate ones suit functions that are truly independent; for the
-        orbitals of a molecule they can oscillate where shared coefficients converge.
+        (MRChem's ``sepOrbitals``). Shared coefficients account for the coupling
+        between the functions through the potential and the orthonormalization.
+        Separate ones suit independent functions; with the orbitals of a molecule the
+        iteration can oscillate where shared coefficients converge.
     copy : bool
-        Store deep copies, so that later in-place changes by the caller
+        Store copies, made with ``deepCopy()`` or ``copy()`` where the object has one
+        and as ``f * 1.0`` otherwise, so that later in-place changes by the caller
         (``normalize``, ``crop``, ...) do not alter the history. ``False`` saves time
         and transient memory when the caller never modifies the functions it passed in.
     prec : float, optional
@@ -131,7 +132,7 @@ class KAIN:
     inner : callable, optional
         Inner product ``inner(a, b) = <a|b>``, antilinear in ``a``. Defaults to
         ``dot`` of the matching ``vampyr1d``/``vampyr2d``/``vampyr3d`` module, or
-        ``numpy.vdot``.
+        ``numpy.vdot``; required for other types.
     rcond : float, optional
         Cutoff for small singular values of the Galerkin system, which is solved with
         ``numpy.linalg.lstsq``; a degenerate history gives the minimum-norm
@@ -197,7 +198,7 @@ class KAIN:
     def rotate(self, U):
         """Rotate the stored history along with the functions.
 
-        Call this after the functions were transformed as ``Phi -> U @ Phi``, that is
+        Call this after transforming the functions as ``Phi -> U @ Phi``, that is
         ``Phi_i' = sum_j U_ij Phi_j`` (for instance a diagonalization of the Fock
         matrix in a solver that works in canonical orbitals), so that differences
         between stored iterates stay meaningful. For unitary ``U`` the
@@ -232,7 +233,7 @@ class KAIN:
         Returns
         -------
         tree or sequence of trees
-            The step, in the same form as ``f`` (a list for lists and tuples, an
+            The step, in the same form as ``x`` (a list for lists and tuples, an
             object array for numpy arrays). The next iterate is ``x + step``. On the
             first call, and always with ``history=1``, the step is ``f`` itself.
         """
@@ -283,7 +284,7 @@ class KAIN:
         self._dots = {k: v for k, v in self._dots.items() if oldest not in k[1:]}
 
     def _dot(self, n, a, b):
-        """<x_a | f_b> of function n, a and b positions in the history, cached."""
+        """Cached <x_a | f_b> of function n, with a and b positions in the history."""
         key = (n, self._ids[a], self._ids[b])
         if key not in self._dots:
             self._dots[key] = self.inner(self._x[a][n], self._f[b][n])
