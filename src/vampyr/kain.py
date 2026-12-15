@@ -211,10 +211,10 @@ class KAIN:
             Square matrix with one row and one column per function.
         """
         U = np.asarray(U)
-        if self._x and U.shape != (len(self._x[-1]), len(self._x[-1])):
-            raise ValueError(
-                f"U has shape {U.shape}, expected {(len(self._x[-1]),) * 2}"
-            )
+        if self._x:
+            n = len(self._x[-1])
+            if U.shape != (n, n):
+                raise ValueError(f"U has shape {U.shape}, expected {(n, n)}")
         for stored in (self._x, self._f):
             for k, functions in enumerate(stored):
                 stored[k] = [_combine(list(zip(row, functions))) for row in U]
