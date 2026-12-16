@@ -31,7 +31,7 @@ def _combine(terms):
     module = _module(terms[0][1])
     if module is not None and len({type(g) for _, g in terms}) == 1:
         return module.sum(terms)
-    # numpy arrays, or real and complex trees mixed (a real guess, complex updates)
+    # numpy arrays, or a mix of real and complex trees (a real guess, complex updates)
     total = terms[0][1] * terms[0][0]
     for c, g in terms[1:]:
         total = total + g * c
@@ -76,11 +76,12 @@ class KAIN:
     ``x <- x + f(x)``, where ``f`` is the update from one step of a fixed-point map,
     for instance one Helmholtz step of an SCF or a linear-response equation. From the
     iterates ``x_i`` and updates ``f_i`` of the last ``history`` iterations (``m`` is
-    the newest) it finds the coefficients ``c_j`` from the Galerkin condition ::
+    the newest) it finds the coefficients ``c_j`` from the Galerkin condition, summed
+    over all functions ::
 
         < x_i - x_m | f_m + sum_j c_j (f_j - f_m) > = 0,    i, j = 0 .. m-1
 
-    summed over all functions, and returns the step ::
+    and returns the step ::
 
         f_m + sum_j c_j [(x_j - x_m) + (f_j - f_m)]
 
@@ -182,7 +183,7 @@ class KAIN:
         c = self._coefficients(m)
         steps = [self._expand(n, m, c) for n in range(len(xs))]
         while len(self._x) >= self.history:
-            self._drop_oldest()  # used for the last time
+            self._drop_oldest()  # the oldest iteration is not used again
         return _like(x, steps)
 
     def _drop_oldest(self):

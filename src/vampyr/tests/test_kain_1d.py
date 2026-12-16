@@ -181,7 +181,7 @@ def test_history_is_copied():
 
 
 def test_complex_antilinear_map():
-    """x = g x + h conj(x) + b is only real-linear; real coefficients still converge."""
+    """x = g x + h conj(x) + b depends on the conjugate, as complex SCF maps do."""
     bc = Pc(lambda r: complex(b_fn(r[0]), 0.5 * b_fn(r[0]) * r[0]))
     exact_c = Pc(
         lambda r: complex(
