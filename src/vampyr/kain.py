@@ -1,29 +1,18 @@
 """Krylov-accelerated inexact Newton (KAIN) for fixed-point iterations on trees."""
 
-from functools import reduce
-
 import numpy as np
 
 from ._vampyr import vampyr1d, vampyr2d, vampyr3d
 
 __all__ = ["KAIN"]
 
-_MODULES = {}
-
 
 def _module(tree):
     """The vampyr1d/2d/3d module a tree belongs to, or None for other objects."""
-    kind = type(tree)
-    if kind not in _MODULES:
-        _MODULES[kind] = next(
-            (
-                m
-                for m in (vampyr1d, vampyr2d, vampyr3d)
-                if isinstance(tree, (m.FunctionTree, m.ComplexFunctionTree))
-            ),
-            None,
-        )
-    return _MODULES[kind]
+    for module in (vampyr1d, vampyr2d, vampyr3d):
+        if isinstance(tree, (module.FunctionTree, module.ComplexFunctionTree)):
+            return module
+    return None
 
 
 def _inner(a, b):
@@ -36,25 +25,17 @@ def _inner(a, b):
     return module.dot(a, b)
 
 
-def _scalar(c):
-    """Python float when the value is real, so that real trees stay real."""
-    c = complex(c)
-    return c.real if c.imag == 0.0 else c
-
-
 def _combine(terms):
     """sum_k c_k g_k from (c_k, g_k) pairs, in one pass for trees of one type."""
-    terms = [(_scalar(c), g) for c, g in terms]
+    terms = [(float(c), g) for c, g in terms]
     module = _module(terms[0][1])
     if module is not None and len({type(g) for _, g in terms}) == 1:
-        try:
-            return module.sum(terms)
-        except TypeError:  # complex coefficients on real trees
-            pass
+        return module.sum(terms)
     # numpy arrays, or real and complex trees mixed (a real guess, complex updates)
-    return reduce(
-        lambda total, t: total + t[1] * t[0], terms[1:], terms[0][1] * terms[0][0]
-    )
+    total = terms[0][1] * terms[0][0]
+    for c, g in terms[1:]:
+        total = total + g * c
+    return total
 
 
 def _copy_function(f):
@@ -72,71 +53,56 @@ def _is_sequence(x):
     )
 
 
+def _as_list(x):
+    return list(x) if _is_sequence(x) else [x]
+
+
+def _like(x, items):
+    """items in the form of x: a single item, a list, or an object array."""
+    if not _is_sequence(x):
+        return items[0]
+    if isinstance(x, np.ndarray):
+        out = np.empty(len(items), dtype=object)
+        for n, item in enumerate(items):
+            out[n] = item
+        return out
+    return items
+
+
 class KAIN:
     """Krylov-accelerated inexact Newton (KAIN) for fixed-point iterations.
 
     KAIN (R. J. Harrison, J. Comput. Chem. 25, 328 (2004)) accelerates an iteration
     ``x <- x + f(x)``, where ``f`` is the update from one step of a fixed-point map,
-    for instance one Helmholtz step of an SCF or a linear-response equation. It uses
-    the iterates ``x_i`` and updates ``f_i`` of the last ``history`` iterations (``m``
-    is the newest), finds the coefficients ``c_j`` from the Galerkin condition ::
+    for instance one Helmholtz step of an SCF or a linear-response equation. From the
+    iterates ``x_i`` and updates ``f_i`` of the last ``history`` iterations (``m`` is
+    the newest) it finds the coefficients ``c_j`` from the Galerkin condition ::
 
         < x_i - x_m | f_m + sum_j c_j (f_j - f_m) > = 0,    i, j = 0 .. m-1
 
-    and returns the step ::
+    summed over all functions, and returns the step ::
 
         f_m + sum_j c_j [(x_j - x_m) + (f_j - f_m)]
 
-    The term ``sum_j c_j (x_j - x_m)`` is a Newton step within the span of the
-    differences ``x_i - x_m``, with the Jacobian estimated from the differences of the
-    updates; the remaining terms are the update predicted after that step, which the
-    Galerkin condition makes orthogonal to the span. The algorithm and the meaning of
-    ``history`` are those of MRChem's ``KAIN`` class (``history=5`` is MRChem's
-    ``kain = 5``), except that the coefficients are real by default.
+    ``history`` has the same meaning as in MRChem's KAIN (``history=5`` is
+    ``kain = 5``). Unlike MRChem's, the coefficients are real, from the real part of
+    the inner products: with complex functions, SCF and response maps depend on the
+    complex conjugate through the density and exchange. A call computes at most
+    ``2 * history - 1`` new inner products and one sum of trees per function, and
+    copies of the last ``history - 1`` iterations are kept between calls.
 
-    KAIN pays off when each iteration is expensive and convergence is held back by a
-    few slow modes, as in SCF and response calculations or a self-consistent reaction
-    field. A call computes at most ``2 * history - 1`` new inner products and one sum
-    of trees per function, and between calls ``history - 1`` iterations are kept, that
-    is ``2 * (history - 1)`` copies of the functions.
-
-    Works with ``FunctionTree`` and ``ComplexFunctionTree`` in any dimension, and with
-    anything else that supports ``+``, multiplication by a scalar and an inner product
-    (see ``inner``), e.g. numpy arrays.
+    Works with ``FunctionTree`` and ``ComplexFunctionTree`` in any dimension, with
+    numpy arrays, and with other types that support ``+`` and multiplication by a
+    scalar when ``inner`` is given.
 
     Parameters
     ----------
     history : int
-        Number of iterations used, including the newest. The Krylov subspace has
-        ``history - 1`` directions; ``history=1`` gives the plain iteration.
-    complex_coefficients : bool
-        Solve the Galerkin condition over the complex numbers, as MRChem does. By
-        default the real part of the inner products is used, which treats complex
-        functions as a real vector space. That is the consistent choice when the map
-        depends on the complex conjugate of the functions, as SCF and response maps
-        with complex orbitals do through the density and exchange; complex
-        coefficients assume a holomorphic map. Makes no difference for real functions.
-    separate : bool
-        Solve one Galerkin system per function instead of one shared by all of them
-        (MRChem's ``sepOrbitals``). Shared coefficients account for the coupling
-        between the functions through the potential and the orthonormalization.
-        Separate ones suit independent functions; with the orbitals of a molecule the
-        iteration can oscillate where shared coefficients converge.
-    copy : bool
-        Store copies, made with ``deepCopy()`` or ``copy()`` where the object has one
-        and as ``f * 1.0`` otherwise, so that later in-place changes by the caller
-        (``normalize``, ``crop``, ...) do not alter the history. ``False`` saves time
-        and transient memory when the caller never modifies the functions it passed in.
-    prec : float, optional
-        Crop every combined step to this precision.
+        Number of iterations used, including the newest; ``history=1`` gives the
+        plain iteration.
     inner : callable, optional
-        Inner product ``inner(a, b) = <a|b>``, antilinear in ``a``. Defaults to
-        ``dot`` of the matching ``vampyr1d``/``vampyr2d``/``vampyr3d`` module, or
-        ``numpy.vdot``; required for other types.
-    rcond : float, optional
-        Cutoff for small singular values of the Galerkin system, which is solved with
-        ``numpy.linalg.lstsq``; a degenerate history gives the minimum-norm
-        coefficients rather than an error.
+        Inner product ``inner(a, b) = <a|b>``, antilinear in ``a``. Needed for types
+        other than trees and numpy arrays.
 
     Examples
     --------
@@ -151,30 +117,15 @@ class KAIN:
             step = kain.accelerate(Phi, dPhi)
             Phi = orthonormalize([p + s for p, s in zip(Phi, step)])
 
-    Call :meth:`clear` when the problem changes, e.g. between field strengths in a
-    scan, and :meth:`clear` or :meth:`rotate` when the functions are rotated among
+    Call :meth:`clear` when the problem changes or the functions are rotated among
     themselves.
     """
 
-    def __init__(
-        self,
-        history=5,
-        complex_coefficients=False,
-        separate=False,
-        copy=True,
-        prec=None,
-        inner=None,
-        rcond=None,
-    ):
+    def __init__(self, history=5, inner=None):
         if int(history) < 1:
             raise ValueError("history must be at least 1")
         self.history = int(history)
-        self.complex_coefficients = bool(complex_coefficients)
-        self.separate = bool(separate)
-        self.copy = bool(copy)
-        self.prec = prec
         self.inner = _inner if inner is None else inner
-        self.rcond = rcond
         self._x = []
         self._f = []
         self._ids = []
@@ -195,31 +146,6 @@ class KAIN:
         self._ids.clear()
         self._dots.clear()
 
-    def rotate(self, U):
-        """Rotate the stored history along with the functions.
-
-        Call this after transforming the functions as ``Phi -> U @ Phi``, that is
-        ``Phi_i' = sum_j U_ij Phi_j`` (for instance a diagonalization of the Fock
-        matrix in a solver that works in canonical orbitals), so that differences
-        between stored iterates stay meaningful. For unitary ``U`` the
-        shared-coefficient step then rotates with the functions. :meth:`clear` is the
-        alternative, and what MRChem does.
-
-        Parameters
-        ----------
-        U : array_like
-            Square matrix with one row and one column per function.
-        """
-        U = np.asarray(U)
-        if self._x:
-            n = len(self._x[-1])
-            if U.shape != (n, n):
-                raise ValueError(f"U has shape {U.shape}, expected {(n, n)}")
-        for stored in (self._x, self._f):
-            for k, functions in enumerate(stored):
-                stored[k] = [_combine(list(zip(row, functions))) for row in U]
-        self._dots.clear()
-
     def accelerate(self, x, f):
         """Store an iteration and return the KAIN step.
 
@@ -237,79 +163,53 @@ class KAIN:
             object array for numpy arrays). The next iterate is ``x + step``. On the
             first call, and always with ``history=1``, the step is ``f`` itself.
         """
-        sequence = _is_sequence(x)
-        xs, fs = (list(x), list(f)) if sequence else ([x], [f])
+        xs, fs = _as_list(x), _as_list(f)
         if len(xs) != len(fs):
             raise ValueError(f"got {len(xs)} functions but {len(fs)} updates")
         if self._x and len(self._x[-1]) != len(xs):
             raise ValueError("the number of functions changed; call clear() first")
+        if self.history == 1:
+            return f
 
-        steps = fs
-        if self.history > 1:
-            self._store(xs, fs)
-            m = len(self._x) - 1
-            if m > 0:
-                coefficients = self._coefficients(m)
-                steps = [self._expand(n, m, coefficients[n]) for n in range(len(xs))]
-                if self.prec is not None:
-                    for step in steps:
-                        step.crop(self.prec)
-            if len(self._x) == self.history:
-                self._drop_oldest()  # used for the last time
-
-        if not sequence:
-            return steps[0]
-        if isinstance(x, np.ndarray):
-            out = np.empty(len(steps), dtype=object)
-            for n, step in enumerate(steps):
-                out[n] = step
-            return out
-        return list(steps)
-
-    def _store(self, xs, fs):
-        if self.copy:
-            xs = [_copy_function(g) for g in xs]
-            fs = [_copy_function(g) for g in fs]
-        self._x.append(xs)
-        self._f.append(fs)
+        self._x.append([_copy_function(g) for g in xs])
+        self._f.append([_copy_function(g) for g in fs])
         self._ids.append(self._count)
         self._count += 1
-        while len(self._x) > self.history:  # history lowered by the caller
-            self._drop_oldest()
+        m = len(self._x) - 1
+        if m == 0:
+            return f
+
+        c = self._coefficients(m)
+        steps = [self._expand(n, m, c) for n in range(len(xs))]
+        while len(self._x) >= self.history:
+            self._drop_oldest()  # used for the last time
+        return _like(x, steps)
 
     def _drop_oldest(self):
         oldest = self._ids.pop(0)
         del self._x[0]
         del self._f[0]
+        # cache keys are (function, id of x, id of f)
         self._dots = {k: v for k, v in self._dots.items() if oldest not in k[1:]}
 
-    def _dot(self, n, a, b):
-        """Cached <x_a | f_b> of function n, with a and b positions in the history."""
-        key = (n, self._ids[a], self._ids[b])
+    def _dot(self, n, i, j):
+        """Cached <x_i | f_j> of function n, with i and j positions in the history."""
+        key = (n, self._ids[i], self._ids[j])
         if key not in self._dots:
-            self._dots[key] = self.inner(self._x[a][n], self._f[b][n])
+            self._dots[key] = self.inner(self._x[i][n], self._f[j][n])
         return self._dots[key]
 
     def _coefficients(self, m):
-        """Solve the Galerkin condition: one coefficient vector per function."""
-        systems = []
+        """Solve the Galerkin condition, summed over the functions."""
+        A, b = np.zeros((m, m)), np.zeros(m)
         for n in range(len(self._x[m])):
             G = np.array(
-                [[self._dot(n, a, b) for b in range(m + 1)] for a in range(m + 1)]
-            )
-            # <x_i - x_m | f_j - f_m> and <x_i - x_m | f_m>, from <x_a | f_b>
-            A = G[:m, :m] - G[:m, m][:, None] - G[m, :m][None, :] + G[m, m]
-            b = G[:m, m] - G[m, m]
-            if not self.complex_coefficients:
-                A, b = A.real, b.real
-            systems.append((A, b))
-        if self.separate:
-            return [self._solve(A, b) for A, b in systems]
-        c = self._solve(sum(A for A, _ in systems), sum(b for _, b in systems))
-        return [c] * len(systems)
-
-    def _solve(self, A, b):
-        return np.linalg.lstsq(A, -b, rcond=self.rcond)[0]
+                [[self._dot(n, i, j) for j in range(m + 1)] for i in range(m + 1)]
+            ).real
+            # <x_i - x_m | f_j - f_m> and <x_i - x_m | f_m>, from <x_i | f_j>
+            A += G[:m, :m] - G[:m, m][:, None] - G[m, :m][None, :] + G[m, m]
+            b += G[:m, m] - G[m, m]
+        return np.linalg.lstsq(A, -b, rcond=None)[0]
 
     def _expand(self, n, m, c):
         """f_m + sum_j c_j [(x_j - x_m) + (f_j - f_m)] for function n, as one sum."""

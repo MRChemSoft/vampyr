@@ -72,13 +72,15 @@ def test_coupled_functions():
 
 def test_complex_3d():
     bc = Pc(lambda r: complex(b1_fn(r), b2_fn(r)))
-    kain = KAIN(history=4, prec=prec)
+    kain = KAIN(history=4)
     z = Pc(lambda r: 0j)
     for _ in range(60):
         f = (g * z).crop(prec) + bc - z
         if f.norm() < prec:
             break
-        z = z + kain.accelerate(z, f)
+        step = kain.accelerate(z, f)
+        step.crop(prec)
+        z = z + step
     exact_c = Pc(lambda r: complex(b1_fn(r), b2_fn(r)) / (1.0 - g_fn(r)))
     assert isinstance(z, vp.ComplexFunctionTree)
     assert (z - exact_c).norm() < 1.0e-3 * exact_c.norm()

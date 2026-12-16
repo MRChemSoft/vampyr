@@ -61,24 +61,6 @@ def test_first_step_is_plain_update():
     assert KAIN().accelerate([x], [f])[0] is f
 
 
-def test_step_matches_formula():
-    """f_m + sum_j c_j [(x_j - x_m) + (f_j - f_m)], c from the Galerkin condition."""
-    kain = KAIN(history=3)
-    xs, fs = [P(lambda r: 0.0)], []
-    for _ in range(3):
-        fs.append(G(xs[-1]) - xs[-1])
-        step = kain.accelerate(xs[-1], fs[-1])
-        xs.append(xs[-1] + step)
-
-    dx = [xs[i] - xs[2] for i in range(2)]
-    df = [fs[j] - fs[2] for j in range(2)]
-    A = np.array([[vp.dot(dx[i], df[j]) for j in range(2)] for i in range(2)])
-    rhs = -np.array([vp.dot(dx[i], fs[2]) for i in range(2)])
-    c = np.linalg.solve(A, rhs)
-    reference = fs[2] + (dx[0] + df[0]) * c[0] + (dx[1] + df[1]) * c[1]
-    assert (step - reference).norm() < 1.0e-12 * reference.norm()
-
-
 def test_history_is_capped_and_cleared():
     kain = KAIN(history=3)
     x = P(lambda r: 0.0)
@@ -93,34 +75,26 @@ def test_history_is_capped_and_cleared():
     assert kain.accelerate(x, f) is f
 
 
-def reference_steps(X, F, separate):
+def reference_steps(X, F):
     """Reference KAIN steps, built from difference trees as in MRChem."""
     m, n = len(X) - 1, len(X[-1])
-    systems = []
+    A, rhs = np.zeros((m, m)), np.zeros(m)
     for k in range(n):
         dx = [X[i][k] - X[m][k] for i in range(m)]
         df = [F[j][k] - F[m][k] for j in range(m)]
-        A = np.array([[vp.dot(dx[i], df[j]).real for j in range(m)] for i in range(m)])
-        rhs = -np.array([vp.dot(dx[i], F[m][k]).real for i in range(m)])
-        systems.append((A, rhs))
-    if separate:
-        cs = [np.linalg.solve(A, rhs) for A, rhs in systems]
-    else:
-        cs = [
-            np.linalg.solve(sum(A for A, _ in systems), sum(r for _, r in systems))
-        ] * n
+        A += np.array([[vp.dot(dx[i], df[j]).real for j in range(m)] for i in range(m)])
+        rhs -= np.array([vp.dot(dx[i], F[m][k]).real for i in range(m)])
+    c = np.linalg.solve(A, rhs)
     steps = []
     for k in range(n):
         step = F[m][k]
         for j in range(m):
-            step = step + ((X[j][k] - X[m][k]) + (F[j][k] - F[m][k])) * float(cs[k][j])
+            step = step + ((X[j][k] - X[m][k]) + (F[j][k] - F[m][k])) * float(c[j])
         steps.append(step)
     return steps
 
 
-@pytest.mark.parametrize("separate", [False, True])
-def test_complex_pair_matches_difference_form(separate):
-    """Two coupled complex functions: cached inner products give the same step."""
+def test_complex_pair_matches_difference_form():
     b1 = Pc(lambda r: complex(b_fn(r[0]), r[0]))
     b2 = Pc(lambda r: complex(r[0] ** 2, b_fn(r[0])))
 
@@ -130,21 +104,20 @@ def test_complex_pair_matches_difference_form(separate):
             (g * Z[1]).crop(prec) + Z[0] * 0.1 + b2,
         ]
 
-    kain = KAIN(history=4, separate=separate)
+    kain = KAIN(history=4)
     Z = [Pc(lambda r: 0j), Pc(lambda r: 0j)]
     X, F = [], []
     for _ in range(5):
         Fz = [gz - z for gz, z in zip(G2(Z), Z)]
-        X, F = (X + [Z])[-4:], (F + [Fz])[-4:]
+        X, F = (X + [Z])[-4:], (F + [Fz])[-4:]  # the last four iterations, as in kain
         step = kain.accelerate(Z, Fz)
         if len(X) > 1:
-            for s, r in zip(step, reference_steps(X, F, separate)):
+            for s, r in zip(step, reference_steps(X, F)):
                 assert (s - r).norm() < 1.0e-10 * r.norm()
         Z = [z + s for z, s in zip(Z, step)]
 
 
 def test_real_guess_for_complex_problem():
-    """A real start for a complex problem: the history mixes real and complex trees."""
     bc = Pc(lambda r: complex(b_fn(r[0]), r[0]))
     iterates = []
     for x in (P(lambda r: 0.0), Pc(lambda r: 0j)):
@@ -192,7 +165,7 @@ def test_custom_type_matches_list_of_trees():
 
 
 def test_history_is_copied():
-    """In-place changes by the caller after accelerate() must not reach the history."""
+    # aliased gets functions that the caller changes in place after each call
     kept, aliased = KAIN(history=3), KAIN(history=3)
     x = P(lambda r: 0.0)
     for _ in range(2):
@@ -205,16 +178,6 @@ def test_history_is_copied():
         x = x + f
     f = G(x) - x
     assert (kept.accelerate(x, f) - aliased.accelerate(x, f)).norm() < 1.0e-12
-
-
-def test_separate_equals_shared_for_one_function():
-    shared, separate = KAIN(history=4), KAIN(history=4, separate=True)
-    x = P(lambda r: 0.0)
-    for _ in range(4):
-        f = G(x) - x
-        step = shared.accelerate(x, f)
-        assert (step - separate.accelerate(x, f)).norm() < 1.0e-12
-        x = x + step
 
 
 def test_complex_antilinear_map():
@@ -236,51 +199,6 @@ def test_complex_antilinear_map():
     assert n_kain < 50
 
 
-def test_complex_coefficients_option():
-    """On a holomorphic map, complex coefficients converge as well."""
-    bc = Pc(lambda r: complex(b_fn(r[0]), b_fn(r[0])))
-
-    def Gh(z):
-        return (g * z).crop(prec) + bc
-
-    z, n_kain = iterate(
-        KAIN(history=5, complex_coefficients=True), Gh, Pc(lambda r: 0j), 1.0e-6, 100
-    )
-    assert isinstance(z, vp.ComplexFunctionTree)
-    assert n_kain < 40
-
-
-def test_rotate_follows_the_functions():
-    """Shared coefficients are invariant under an orthogonal rotation."""
-
-    def G2(X):
-        return [
-            (g * X[0]).crop(prec) + X[1] * 0.05 + b,
-            (g * X[1]).crop(prec) + X[0] * 0.05 + b * 0.5,
-        ]
-
-    t = 0.3
-    U = np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]])
-
-    def rotated(X):
-        return [X[0] * U[0, 0] + X[1] * U[0, 1], X[0] * U[1, 0] + X[1] * U[1, 1]]
-
-    plain, turned = KAIN(history=4), KAIN(history=4)
-    X = [P(lambda r: 0.0), P(lambda r: 0.0)]
-    for _ in range(3):
-        F = [gx - x for gx, x in zip(G2(X), X)]
-        step = plain.accelerate(X, F)
-        turned.accelerate(X, F)
-        X = [x + s for x, s in zip(X, step)]
-
-    F = [gx - x for gx, x in zip(G2(X), X)]
-    reference = rotated(plain.accelerate(X, F))
-    turned.rotate(U)
-    step = turned.accelerate(rotated(X), rotated(F))
-    for s, r in zip(step, reference):
-        assert (s - r).norm() < 1.0e-10 * r.norm()
-
-
 def test_bad_input():
     with pytest.raises(ValueError):
         KAIN(history=0)
@@ -291,6 +209,10 @@ def test_bad_input():
     kain.accelerate([x], [x])
     with pytest.raises(ValueError):
         kain.accelerate([x, x], [x, x])
+    kain = KAIN()
+    kain.accelerate(Pair(x, x), Pair(x, x))
+    with pytest.raises(TypeError):  # a custom type needs inner
+        kain.accelerate(Pair(x, x), Pair(x, x))
 
 
 def test_numpy_arrays_krylov_property():
