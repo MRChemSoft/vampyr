@@ -109,14 +109,25 @@ class KAIN:
     --------
     An SCF loop::
 
-        kain = vampyr.KAIN(history=5)
-        for iteration in range(max_iter):
-            Phi_np1 = ...   # one fixed-point step from Phi, orthonormalized
-            dPhi = [p_np1 - p for p_np1, p in zip(Phi_np1, Phi)]
-            if max(d.norm() for d in dPhi) < threshold:
-                break
-            step = kain.accelerate(Phi, dPhi)
-            Phi = orthonormalize([p + s for p, s in zip(Phi, step)])
+
+      from vampyr import KAIN
+
+           kain = KAIN(history=5)
+           for it in range(max_iter):
+           f = G(x) - x
+           if f.norm() < threshold:
+             break
+           x = x + kain.accelerate(x, f)
+
+      OR (in case of orbitals):
+
+          kain = KAIN(history=5)
+          for it in range(max_iter):
+          dPhi = orthonormalize(G(Phi)) - Phi
+          if max(d.norm() for d in dPhi) < threshold:
+            break
+          Phi = orthonormalize(Phi + kain.accelerate(Phi, dPhi))
+
 
     Call :meth:`clear` when the problem changes or the functions are rotated among
     themselves.
