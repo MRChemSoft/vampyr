@@ -131,6 +131,10 @@ def write_cube(
 
     The file appears under its name only when it is complete.
 
+    MRChem can read the file as an initial guess if ``atoms`` are given and the name has
+    the form that it expects, for instance ``phi_p_scf_idx_0_re.cube``. It counts every
+    file as one orbital, the ``_im`` files as well.
+
     Parameters
     ----------
     filename : path-like

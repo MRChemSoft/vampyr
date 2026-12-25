@@ -107,17 +107,8 @@ template <int D> void evaluate(pybind11::module &m) {
         many points at once. In 3D the copy needs about 0.3 GB for 1000 end
         nodes at order 7.
 
-        Parameters
-        ----------
-        tree : FunctionTree or ComplexFunctionTree
-            Function to evaluate, in a world that is not periodic.
-        points : array_like, shape (N, D)
-            Coordinates, one point per row.
-
-        Returns
-        -------
-        numpy.ndarray, shape (N,)
-            Values, real or complex as the tree.
+        The world of the tree must not be periodic. ``points`` has the shape
+        (N, D), one point per row. The N values are real or complex as the tree.
     )mydelimiter";
 
     m.def("evaluate", &evaluate_points<D, double>, "tree"_a, "points"_a, doc);
