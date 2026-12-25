@@ -1,7 +1,8 @@
 """Gaussian cube files of three-dimensional function trees."""
 
+import contextlib
 import operator
-import os
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,7 @@ _BLOCK_POINTS = 5_000_000
 
 def _array(name, value, shape):
     """value as an array of finite floats with the given shape."""
-    array = np.asarray(value, dtype=float)
+    array = np.array(value, dtype=float)
     if array.shape != shape or not np.all(np.isfinite(array)):
         raise ValueError(f"write_cube: {name} must be finite numbers of shape {shape}")
     return array
@@ -24,25 +25,28 @@ def _array(name, value, shape):
 
 def _header(origin, steps, npts, atoms, comment):
     """Comments, number of atoms and origin, three axes, atoms."""
-    if comment.splitlines() not in ([], [comment]):
+    if "\n" in comment or "\r" in comment:
         raise ValueError("write_cube: comment must not contain a line break")
 
     def line(integer, *reals):
         return " ".join([f"{integer:5d}"] + [f"{x:16.10f}" for x in reals]) + "\n"
 
-    lines = [f"{comment or 'Written by VAMPyR'}\n"]
-    lines += ["OUTER LOOP: X, MIDDLE LOOP: Y, INNER LOOP: Z\n"]
-    lines += [line(len(atoms), *origin)]
-    lines += [line(n, *step) for n, step in zip(npts, steps)]
+    lines = [
+        f"{comment or 'Written by VAMPyR'}\n",
+        "OUTER LOOP: X, MIDDLE LOOP: Y, INNER LOOP: Z\n",
+        line(len(atoms), *origin),
+        *(line(n, *step) for n, step in zip(npts, steps)),
+    ]
     for charge, position in atoms:
         position = _array("atom positions", position, (3,))
-        lines += [line(operator.index(charge), float(charge), *position)]
+        lines.append(line(operator.index(charge), float(charge), *position))
     return "".join(lines)
 
 
 def _write_values(file, values, nz):
     """Values with z fastest, 6 per line, and a new line after each z row."""
-    if not np.all(np.abs(values) < 1e100):
+    # Rounded to six digits, larger values are 1e100
+    if not np.all(np.abs(values) < 9.999995e99):
         raise ValueError("write_cube: function values must be finite and below 1e100")
     # An exponent of three digits would join two numbers
     values = np.where(np.abs(values) < 1e-99, 0.0, values)
@@ -68,8 +72,9 @@ def write_cube(filename, func, origin, vectors, npts, atoms=(), comment=""):
             atoms=[(8, (0.0, 0.0, 0.0))],
         )
 
-    The grid is evaluated in blocks, so the memory does not depend on the number of
-    points. A copy of the tree is made for each block (see ``vampyr3d.evaluate``).
+    The grid is evaluated in blocks of whole planes along the last two edges, so the
+    memory does not grow with ``npts[0]``. A copy of the tree is made for each block (see
+    ``vampyr3d.evaluate``), so do not change the tree in another thread meanwhile.
 
     The file appears under its name only when it is complete.
 
@@ -107,37 +112,30 @@ def write_cube(filename, func, origin, vectors, npts, atoms=(), comment=""):
     steps = vectors / (np.array(npts)[:, None] - 1)
     header = _header(origin, steps, npts, atoms, comment)
 
+    paths = [path]
     if isinstance(func, vampyr3d.ComplexFunctionTree):
         paths = [path.with_name(f"{path.stem}_{p}{path.suffix}") for p in ("re", "im")]
-        parts = [np.real, np.imag]
-    else:
-        paths, parts = [path], [np.asarray]
 
-    j, k = np.meshgrid(np.arange(ny), np.arange(nz), indexing="ij")
-    plane = j.reshape(-1, 1) * steps[1] + k.reshape(-1, 1) * steps[2]
+    j, k = np.indices((ny, nz)).reshape(2, -1, 1)
+    plane = j * steps[1] + k * steps[2]
     nblock = max(1, _BLOCK_POINTS // (ny * nz))
 
-    partial = [p.with_name(f"{p.name}.{os.getpid()}.tmp") for p in paths]
-    files = []
-    try:
-        for p in partial:
-            files.append(open(p, "w", encoding="utf-8"))
-            files[-1].write(header)
-        for start in range(0, nx, nblock):
-            i = np.arange(start, min(start + nblock, nx)).reshape(-1, 1, 1)
-            points = origin + i * steps[0] + plane
-            values = vampyr3d.evaluate(func, points.reshape(-1, 3))
-            for slab in values.reshape(-1, ny * nz):
-                for file, part in zip(files, parts):
-                    _write_values(file, part(slab), nz)
-        for file in files:
-            file.close()
+    # In the target folder, so that the complete files only need to be renamed
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".write_cube-") as folder:
+        partial = [Path(folder, p.name) for p in paths]
+        with contextlib.ExitStack() as stack:
+            files = [
+                stack.enter_context(open(p, "w", encoding="utf-8")) for p in partial
+            ]
+            for file in files:
+                file.write(header)
+            for start in range(0, nx, nblock):
+                i = np.arange(start, min(start + nblock, nx)).reshape(-1, 1, 1)
+                points = origin + i * steps[0] + plane
+                values = vampyr3d.evaluate(func, points.reshape(-1, 3))
+                for slab in values.reshape(-1, ny * nz):
+                    for file, part in zip(files, (np.real, np.imag)):
+                        _write_values(file, part(slab), nz)
         for p, target in zip(partial, paths):
-            os.replace(p, target)
-    finally:
-        for file in files:
-            file.close()
-        for p in partial[: len(files)]:
-            if p.exists():
-                p.unlink()
+            p.replace(target)
     return tuple(paths) if len(paths) > 1 else path
