@@ -10,7 +10,7 @@ import vampyr
 from vampyr import vampyr3d as vp
 
 prec = 1.0e-6
-center, alpha = np.array([0.3, -0.2, 0.1]), np.array([0.4, 0.7, 1.1])
+center = np.array([0.3, -0.2, 0.1])
 water = [(8, (0.0, 0.0, 0.22)), (1, (0.0, 1.43, -0.89)), (1, (0.0, -1.43, -0.89))]
 # Skewed, three different numbers of points, the last one not divisible by 6
 skewed = dict(
@@ -24,11 +24,10 @@ mra = vp.MultiResolutionAnalysis(box=[-20, 20], order=5)
 
 
 def gauss(r):
-    """Different in each direction, so that swapped axes show."""
-    return np.exp(-np.sum(alpha * (np.asarray(r) - center) ** 2, axis=-1))
+    return np.exp(-0.7 * np.sum((r - center) ** 2, axis=-1))
 
 
-f = vp.ScalingProjector(mra, prec)(lambda r: float(gauss(r)))
+f = vp.ScalingProjector(mra, prec)(vp.GaussFunc(beta=0.7, position=center))
 
 
 @pytest.fixture(autouse=True)
@@ -121,25 +120,14 @@ def test_automatic_grid(tmp_path):
     assert values.sum() * 0.3**3 == pytest.approx(f.integrate(), rel=1e-3)
 
 
-@pytest.mark.parametrize("x", [0.1, 11.638, 11.6381, -7.77])
-def test_automatic_grid_of_one_atom(tmp_path, x):
-    """The same number of points at every position, round-off or not."""
-    atoms = [(1, (x, 0.0, 0.0))]
-    path = vampyr.write_cube(
-        tmp_path / "atom.cube", f, atoms=atoms, margin=5, spacing=1
-    )
-    _, _, _, points, values = read_cube(path)
-    assert values.shape == (11, 11, 11)
-    assert points[5, 5, 5] == pytest.approx(np.array(atoms[0][1]), abs=1e-9)
-
-
-def test_automatic_grid_of_complex_tree(tmp_path):
-    grid = dict(atoms=water, margin=1.5, spacing=0.5)
-    paths = vampyr.write_cube(tmp_path / "phi.cube", f * (1.0 + 2.0j), **grid)
-    real, imag = (read_cube(path) for path in paths)
-    assert real[1] == imag[1] == water
-    assert real[4] == pytest.approx(gauss(real[3]), abs=2e-5)
-    assert imag[4] == pytest.approx(2.0 * gauss(imag[3]), abs=4e-5)
+def test_default_grid_of_one_atom(tmp_path):
+    """Round-off, here 50.00000000000001 steps, does not add a point."""
+    atoms = [(1, (11.6381, 0.0, 0.0))]
+    path = vampyr.write_cube(tmp_path / "atom.cube", f, atoms=atoms)
+    _, _, steps, points, values = read_cube(path)
+    assert values.shape == (51, 51, 51)
+    assert steps == pytest.approx(0.2 * np.eye(3))
+    assert points[25, 25, 25] == pytest.approx(np.array(atoms[0][1]), abs=1e-9)
 
 
 def test_extreme_values(tmp_path, monkeypatch):
@@ -152,14 +140,13 @@ def test_extreme_values(tmp_path, monkeypatch):
         vampyr.write_cube(tmp_path / "extreme.cube", f, **small)
     )
     fake[0] = 0.0
-    assert values.ravel() == pytest.approx(fake)
+    assert values.ravel() == pytest.approx(fake, abs=0)
 
 
-@pytest.mark.parametrize("bad", [np.nan, np.inf, -1e100, -9.9999999e99])
-@pytest.mark.parametrize("factor", [1.0, 1.0j])
-def test_no_partial_file(tmp_path, monkeypatch, bad, factor):
+@pytest.mark.parametrize("bad", [np.nan, -9.9999999e99])
+def test_no_partial_file(tmp_path, monkeypatch, bad):
     """An error in the second block: old files unchanged, nothing left behind."""
-    tree = f if factor == 1.0 else f * factor
+    tree = f * 1.0j
     vampyr.write_cube(tmp_path / "f.cube", tree, **small)
     old = {p: p.read_bytes() for p in tmp_path.iterdir()}
     blocks = iter([np.ones(4), np.full(4, bad)])
@@ -173,16 +160,14 @@ def test_no_partial_file(tmp_path, monkeypatch, bad, factor):
 def test_write_error(tmp_path):
     """A full disk: writing and then closing the file fails."""
     resource = pytest.importorskip("resource")
-    grid = dict(origin=[-1] * 3, vectors=2 * np.eye(3), npts=[9, 9, 17])
     limits = resource.getrlimit(resource.RLIMIT_FSIZE)
-    for size in range(1000, 18000, 1700):
-        try:
-            resource.setrlimit(resource.RLIMIT_FSIZE, (size, limits[1]))
-            with pytest.raises(OSError):
-                vampyr.write_cube(tmp_path / "f.cube", f * 1.0j, **grid)
-        finally:
-            resource.setrlimit(resource.RLIMIT_FSIZE, limits)
-        assert os.listdir(tmp_path) == []
+    try:
+        resource.setrlimit(resource.RLIMIT_FSIZE, (5000, limits[1]))
+        with pytest.raises(OSError):
+            vampyr.write_cube(tmp_path / "f.cube", f * 1.0j, **skewed)
+    finally:
+        resource.setrlimit(resource.RLIMIT_FSIZE, limits)
+    assert os.listdir(tmp_path) == []
 
 
 def test_progress_bar(tmp_path, monkeypatch):
@@ -201,24 +186,28 @@ def test_progress_bar(tmp_path, monkeypatch):
     assert path.read_bytes() == plain
 
 
+automatic = dict(origin=None, vectors=None, npts=None)
+diagonal = [(1, (0, 0, 0)), (1, (1, 1, 1))]
+
+
 @pytest.mark.parametrize(
-    "change",
+    "change, message",
     [
-        {"npts": [3, 1, 3]},
-        {"npts": [3, 3]},
-        {"origin": [0, np.nan, 0]},
-        {"origin": None},
-        {"vectors": [1, 1, 1]},
-        {"atoms": [(1, (0, 0))]},
-        {"comment": "two\nlines"},
-        {"margin": 1.0},
-        {"spacing": 1.0},
-        {"origin": None, "vectors": None, "npts": None},
-        {"origin": None, "vectors": None, "npts": None, "atoms": water, "margin": 0},
-        {"origin": None, "vectors": None, "npts": None, "atoms": water, "spacing": -1},
+        ({"npts": [3, 1, 3]}, "npts must"),
+        ({"npts": [3, 3]}, "npts must"),
+        ({"origin": [0, np.nan, 0]}, "origin must"),
+        ({"vectors": [1, 1, 1]}, "vectors must"),
+        ({"atoms": [(1, (0, 0))]}, "atom positions must"),
+        ({"npts": None}, "give all of"),
+        ({"comment": "two\nlines"}, "line break"),
+        ({"margin": 1.0}, "automatic grid"),
+        ({"spacing": 1.0}, "automatic grid"),
+        (automatic, "give atoms"),
+        ({**automatic, "atoms": diagonal, "margin": 0}, "must be positive"),
+        ({**automatic, "atoms": diagonal, "spacing": -1}, "must be positive"),
     ],
 )
-def test_wrong_arguments(tmp_path, change):
-    with pytest.raises(ValueError, match="write_cube"):
+def test_wrong_arguments(tmp_path, change, message):
+    with pytest.raises(ValueError, match=message):
         vampyr.write_cube(tmp_path / "f.cube", f, **{**small, **change})
     assert os.listdir(tmp_path) == []

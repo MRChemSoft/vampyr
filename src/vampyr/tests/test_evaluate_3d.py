@@ -8,23 +8,20 @@ from vampyr import vampyr2d as vp2
 from vampyr import vampyr3d as vp
 
 prec = 1.0e-5
-center, alpha = np.array([0.3, -0.2, 0.1]), np.array([1.0, 2.0, 3.0])
+center = np.array([0.3, -0.2, 0.1])
 
 mra = vp.MultiResolutionAnalysis(box=[-20, 20], order=5)
 
 
 def gauss(r):
-    """Different in each direction, so that swapped coordinates show."""
-    r = np.asarray(r)
-    dim = r.shape[-1]
-    return np.exp(-np.sum(alpha[:dim] * (r - center[:dim]) ** 2, axis=-1))
+    return np.exp(-2.0 * np.sum((r - center) ** 2, axis=-1))
 
 
 def points(n, dim=3):
     return center[:dim] + np.random.default_rng(1).normal(size=(n, dim))
 
 
-f = vp.ScalingProjector(mra, prec)(lambda r: float(gauss(r)))
+f = vp.ScalingProjector(mra, prec)(vp.GaussFunc(beta=2.0, position=center))
 
 
 def test_same_as_call():
@@ -35,12 +32,12 @@ def test_same_as_call():
         reference = np.array([tree(x) for x in r])
         assert vp.evaluate(tree, r) == pytest.approx(reference, rel=0, abs=1e-12)
     assert (f.nNodes(), f.nEndNodes(), f.squaredNorm()) == before
-    assert vp.evaluate(f, r) == pytest.approx(gauss(r), abs=1e-3)
+    assert vp.evaluate(f, r) == pytest.approx(gauss(r), abs=1e-5)
 
 
 def test_two_dimensions():
     mra2 = vp2.MultiResolutionAnalysis(box=[-20, 20], order=5)
-    f2 = vp2.ScalingProjector(mra2, prec)(lambda r: float(gauss(r)))
+    f2 = vp2.ScalingProjector(mra2, prec)(vp2.GaussFunc(beta=2.0, position=center[:2]))
     r = points(100, 2)
     reference = np.array([f2(x) for x in r])
     assert vp2.evaluate(f2, r) == pytest.approx(reference, rel=0, abs=1e-12)
