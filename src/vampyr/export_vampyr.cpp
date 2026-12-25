@@ -22,6 +22,7 @@
 #include "treebuilders/grids.h"
 #include "treebuilders/maps.h"
 #include "treebuilders/project.h"
+#include "trees/evaluate.h"
 #include "trees/trees.h"
 #include "trees/world.h"
 
@@ -58,6 +59,7 @@ template <int D> void bind_vampyr(py::module &mod) noexcept {
 
     functions<D>(sub_mod);
     trees<D>(sub_mod);
+    evaluate<D>(sub_mod);
     world<D>(sub_mod);
     grids<D>(sub_mod);
     applys<D>(sub_mod);
