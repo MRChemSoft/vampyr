@@ -23,6 +23,23 @@ def _array(name, value, shape):
     return array
 
 
+def _automatic_grid(positions, margin, spacing):
+    """Origin, edges and npts of a box around the positions, centred on them."""
+    lower, upper = positions.min(axis=0) - margin, positions.max(axis=0) + margin
+    nsteps = np.ceil((upper - lower) / spacing).astype(int)
+    edges = nsteps * spacing
+    return 0.5 * (lower + upper - edges), np.diag(edges), nsteps + 1
+
+
+def _progress(slabs, nslabs):
+    """slabs with a progress bar if tqdm is installed."""
+    try:
+        from tqdm import tqdm
+    except ImportError:
+        return slabs
+    return tqdm(slabs, total=nslabs, desc="write_cube", unit="slab")
+
+
 def _header(origin, steps, npts, atoms, comment):
     """Comments, number of atoms and origin, three axes, atoms."""
     if "\n" in comment or "\r" in comment:
@@ -38,8 +55,7 @@ def _header(origin, steps, npts, atoms, comment):
         *(line(n, *step) for n, step in zip(npts, steps)),
     ]
     for charge, position in atoms:
-        position = _array("atom positions", position, (3,))
-        lines.append(line(operator.index(charge), float(charge), *position))
+        lines.append(line(charge, float(charge), *position))
     return "".join(lines)
 
 
@@ -56,12 +72,39 @@ def _write_values(file, values, nz):
     file.write(row * (values.size // nz) % tuple(values))
 
 
-def write_cube(filename, func, origin, vectors, npts, atoms=(), comment=""):
+def _evaluate_slabs(func, origin, steps, npts):
+    """Values on one plane along the last two edges after the other."""
+    nx, ny, nz = npts
+    j, k = np.indices((ny, nz)).reshape(2, -1, 1)
+    plane = j * steps[1] + k * steps[2]
+    nblock = max(1, _BLOCK_POINTS // (ny * nz))
+    for start in range(0, nx, nblock):
+        i = np.arange(start, min(start + nblock, nx)).reshape(-1, 1, 1)
+        points = origin + i * steps[0] + plane
+        yield from vampyr3d.evaluate(func, points.reshape(-1, 3)).reshape(-1, ny * nz)
+
+
+def write_cube(
+    filename,
+    func,
+    origin=None,
+    vectors=None,
+    npts=None,
+    atoms=(),
+    margin=None,
+    spacing=None,
+    comment="",
+):
     """Write a three-dimensional function tree to a Gaussian cube file.
 
-    All lengths are in bohr. The grid has ``npts[i]`` points along the edge
-    ``vectors[i]``, both ends included, and starts at ``origin``. Points outside the
-    world get the value zero. The tree is not changed. ::
+    All lengths are in bohr. Without ``origin``, ``vectors`` and ``npts`` the grid is a
+    box around the atoms ::
+
+        water = [(8, (0, 0, 0.22)), (1, (0, 1.43, -0.89)), (1, (0, -1.43, -0.89))]
+        vampyr.write_cube("rho.cube", rho, atoms=water)
+
+    With all three of them it has ``npts[i]`` points along the edge ``vectors[i]``, both
+    ends included, and starts at ``origin`` ::
 
         vampyr.write_cube(
             "rho.cube",
@@ -69,8 +112,10 @@ def write_cube(filename, func, origin, vectors, npts, atoms=(), comment=""):
             origin=[-5, -5, -5],
             vectors=[[10, 0, 0], [0, 10, 0], [0, 0, 10]],
             npts=[80, 80, 80],
-            atoms=[(8, (0.0, 0.0, 0.0))],
         )
+
+    Points outside the world get the value zero. The tree is not changed. If tqdm is
+    installed, a progress bar is shown.
 
     The grid is evaluated in blocks of whole planes along the last two edges, so the
     memory does not grow with ``npts[0]``. A copy of the tree is made for each block (see
@@ -94,6 +139,11 @@ def write_cube(filename, func, origin, vectors, npts, atoms=(), comment=""):
         Number of points along each edge, at least 2.
     atoms : sequence of (int, (float, float, float))
         Atomic number and position of each atom.
+    margin : float
+        Automatic grid: smallest distance from an atom to a face, 5.0 by default.
+    spacing : float
+        Automatic grid: distance between two points, 0.2 by default. It is kept exactly;
+        the box is made larger to fit.
     comment : str
         First line of the file.
 
@@ -103,22 +153,34 @@ def write_cube(filename, func, origin, vectors, npts, atoms=(), comment=""):
         The written file, or the files of the real and the imaginary part.
     """
     path = Path(filename)
+    atoms = [
+        (operator.index(charge), _array("atom positions", position, (3,)))
+        for charge, position in atoms
+    ]
+    if origin is None and vectors is None and npts is None:
+        if not atoms:
+            raise ValueError("write_cube: give atoms, or origin, vectors and npts")
+        margin = 5.0 if margin is None else margin
+        spacing = 0.2 if spacing is None else spacing
+        if not (0 < margin < np.inf and 0 < spacing < np.inf):
+            raise ValueError("write_cube: margin and spacing must be positive")
+        positions = np.array([position for _, position in atoms])
+        origin, vectors, npts = _automatic_grid(positions, margin, spacing)
+    elif origin is None or vectors is None or npts is None:
+        raise ValueError("write_cube: give all of origin, vectors and npts, or none")
+    elif margin is not None or spacing is not None:
+        raise ValueError("write_cube: margin and spacing are for the automatic grid")
     origin = _array("origin", origin, (3,))
     vectors = _array("vectors", vectors, (3, 3))
     npts = [operator.index(n) for n in npts]
     if len(npts) != 3 or min(npts) < 2:
         raise ValueError("write_cube: npts must be three numbers of at least 2")
-    nx, ny, nz = npts
     steps = vectors / (np.array(npts)[:, None] - 1)
     header = _header(origin, steps, npts, atoms, comment)
 
     paths = [path]
     if isinstance(func, vampyr3d.ComplexFunctionTree):
         paths = [path.with_name(f"{path.stem}_{p}{path.suffix}") for p in ("re", "im")]
-
-    j, k = np.indices((ny, nz)).reshape(2, -1, 1)
-    plane = j * steps[1] + k * steps[2]
-    nblock = max(1, _BLOCK_POINTS // (ny * nz))
 
     # In the target folder, so that the complete files only need to be renamed
     with tempfile.TemporaryDirectory(dir=path.parent, prefix=".write_cube-") as folder:
@@ -129,13 +191,10 @@ def write_cube(filename, func, origin, vectors, npts, atoms=(), comment=""):
             ]
             for file in files:
                 file.write(header)
-            for start in range(0, nx, nblock):
-                i = np.arange(start, min(start + nblock, nx)).reshape(-1, 1, 1)
-                points = origin + i * steps[0] + plane
-                values = vampyr3d.evaluate(func, points.reshape(-1, 3))
-                for slab in values.reshape(-1, ny * nz):
-                    for file, part in zip(files, (np.real, np.imag)):
-                        _write_values(file, part(slab), nz)
+            slabs = _evaluate_slabs(func, origin, steps, npts)
+            for slab in _progress(slabs, npts[0]):
+                for file, part in zip(files, (np.real, np.imag)):
+                    _write_values(file, part(slab), npts[2])
         for p, target in zip(partial, paths):
             p.replace(target)
     return tuple(paths) if len(paths) > 1 else path
