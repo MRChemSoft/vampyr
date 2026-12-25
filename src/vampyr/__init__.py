@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from ._vampyr import *
+from .cube import write_cube
 from .environ import _set_mwfilters_path
 from .kain import KAIN
 
