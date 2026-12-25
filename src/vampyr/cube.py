@@ -23,21 +23,29 @@ def _array(name, value, shape):
     return array
 
 
-def _automatic_grid(positions, margin, spacing):
-    """Origin, edges and npts of a box around the positions, centred on them."""
+def _automatic_grid(atoms, margin, spacing):
+    """Origin, edges and npts of a box around the atoms, centred on them."""
+    if not atoms:
+        raise ValueError("write_cube: give atoms, or origin, vectors and npts")
+    margin = 5.0 if margin is None else margin
+    spacing = 0.2 if spacing is None else spacing
+    if not (0 < margin < np.inf and 0 < spacing < np.inf):
+        raise ValueError("write_cube: margin and spacing must be positive")
+    positions = np.array([position for _, position in atoms])
     lower, upper = positions.min(axis=0) - margin, positions.max(axis=0) + margin
-    nsteps = np.ceil((upper - lower) / spacing).astype(int)
+    # Rounded first: 50.00000000000001 steps are 50, not 51
+    nsteps = np.ceil(np.round((upper - lower) / spacing, 9)).astype(int)
     edges = nsteps * spacing
     return 0.5 * (lower + upper - edges), np.diag(edges), nsteps + 1
 
 
-def _progress(slabs, nslabs):
-    """slabs with a progress bar if tqdm is installed."""
+def _progress(planes, nplanes):
+    """planes with a progress bar if tqdm is installed."""
     try:
         from tqdm import tqdm
     except ImportError:
-        return slabs
-    return tqdm(slabs, total=nslabs, desc="write_cube", unit="slab")
+        return planes
+    return tqdm(planes, total=nplanes, desc="write_cube", unit="plane")
 
 
 def _header(origin, steps, npts, atoms, comment):
@@ -72,8 +80,8 @@ def _write_values(file, values, nz):
     file.write(row * (values.size // nz) % tuple(values))
 
 
-def _evaluate_slabs(func, origin, steps, npts):
-    """Values on one plane along the last two edges after the other."""
+def _evaluate_planes(func, origin, steps, npts):
+    """One plane of values after the other, evaluated in blocks of planes."""
     nx, ny, nz = npts
     j, k = np.indices((ny, nz)).reshape(2, -1, 1)
     plane = j * steps[1] + k * steps[2]
@@ -97,14 +105,14 @@ def write_cube(
 ):
     """Write a three-dimensional function tree to a Gaussian cube file.
 
-    All lengths are in bohr. Without ``origin``, ``vectors`` and ``npts`` the grid is a
-    box around the atoms ::
+    All lengths are in bohr. The grid is either a box around the atoms ::
 
         water = [(8, (0, 0, 0.22)), (1, (0, 1.43, -0.89)), (1, (0, -1.43, -0.89))]
         vampyr.write_cube("rho.cube", rho, atoms=water)
 
-    With all three of them it has ``npts[i]`` points along the edge ``vectors[i]``, both
-    ends included, and starts at ``origin`` ::
+    or it is given by ``origin``, ``vectors`` and ``npts``, all three together. It then
+    starts at ``origin`` and has ``npts[i]`` points along the edge ``vectors[i]``, both
+    ends included ::
 
         vampyr.write_cube(
             "rho.cube",
@@ -158,14 +166,7 @@ def write_cube(
         for charge, position in atoms
     ]
     if origin is None and vectors is None and npts is None:
-        if not atoms:
-            raise ValueError("write_cube: give atoms, or origin, vectors and npts")
-        margin = 5.0 if margin is None else margin
-        spacing = 0.2 if spacing is None else spacing
-        if not (0 < margin < np.inf and 0 < spacing < np.inf):
-            raise ValueError("write_cube: margin and spacing must be positive")
-        positions = np.array([position for _, position in atoms])
-        origin, vectors, npts = _automatic_grid(positions, margin, spacing)
+        origin, vectors, npts = _automatic_grid(atoms, margin, spacing)
     elif origin is None or vectors is None or npts is None:
         raise ValueError("write_cube: give all of origin, vectors and npts, or none")
     elif margin is not None or spacing is not None:
@@ -191,10 +192,10 @@ def write_cube(
             ]
             for file in files:
                 file.write(header)
-            slabs = _evaluate_slabs(func, origin, steps, npts)
-            for slab in _progress(slabs, npts[0]):
+            planes = _evaluate_planes(func, origin, steps, npts)
+            for plane in _progress(planes, npts[0]):
                 for file, part in zip(files, (np.real, np.imag)):
-                    _write_values(file, part(slab), npts[2])
+                    _write_values(file, part(plane), npts[2])
         for p, target in zip(partial, paths):
             p.replace(target)
     return tuple(paths) if len(paths) > 1 else path
