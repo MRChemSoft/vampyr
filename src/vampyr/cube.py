@@ -178,6 +178,8 @@ def write_cube(
         raise ValueError("write_cube: margin and spacing are for the automatic grid")
     origin = _array("origin", origin, (3,))
     vectors = _array("vectors", vectors, (3, 3))
+    if abs(np.linalg.det(vectors)) <= 1e-10 * np.linalg.norm(vectors, axis=1).prod():
+        raise ValueError("write_cube: vectors must not be zero or lie in one plane")
     npts = [operator.index(n) for n in npts]
     if len(npts) != 3 or min(npts) < 2:
         raise ValueError("write_cube: npts must be three numbers of at least 2")
