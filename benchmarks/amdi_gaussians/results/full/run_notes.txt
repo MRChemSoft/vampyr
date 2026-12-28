@@ -1,0 +1,1 @@
+Full run executed alone on the machine (Intel i5-8257U, 4 cores, OMP_NUM_THREADS=4).

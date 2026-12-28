@@ -1,0 +1,89 @@
+{
+ "command": "<repo>/build/lib/python3.12/site-packages/vampyr/amdi_gaussians.py --mode smoke --out benchmarks/amdi_gaussians/results/smoke",
+ "environment": {
+  "python": "3.12.16 (main, Oct 26 2026, 11:52:02) [Clang 21.1.8 ]",
+  "executable": "<python-env>/bin/python",
+  "platform": "macOS-15.7.7-x86_64-i386-64bit",
+  "machine": "x86_64",
+  "processor": "i386",
+  "cpu_count": 8,
+  "omp_num_threads": "2",
+  "numpy": "2.5.5",
+  "vampyr_module": "<repo>/build/lib/python3.12/site-packages/vampyr/__init__.py",
+  "vampyr_extension": [],
+  "vampyr_version": "0.3a0",
+  "mrcpp_version_reported": "1.6.0-alpha",
+  "cpu_brand": "Intel(R) Core(TM) i5-8257U CPU @ 1.40GHz",
+  "vampyr_git": {
+   "path": "<repo>",
+   "commit": "d4be4b910bf9abd1179b9704931d4fa0b006e637",
+   "branch": "amdi",
+   "dirty": true,
+   "describe": "d4be4b9"
+  },
+  "mrcpp_source": "fetched pinned dependency (FetchContent, cmake/custom/fetch_mrcpp.cmake)",
+  "mrcpp_git": {
+   "path": "<repo>/build/_deps/mrcpp-src",
+   "commit": "8ea7876d458d67a45dbc84c95bdfc9ed062ce677",
+   "branch": "HEAD",
+   "dirty": false,
+   "describe": "v1.0.0-593-g8ea7876"
+  },
+  "cmake_CMAKE_BUILD_TYPE": "Release",
+  "cmake_CMAKE_CXX_COMPILER": "<python-env>/bin/c++",
+  "cmake_MRCPP_DIR": "MRCPP_DIR-NOTFOUND"
+ },
+ "analytic_checks": {
+  "E_ex(D=2)": {
+   "value": 1.5503061331807837,
+   "expected": 1.5503061331807837,
+   "diff": 0.0
+  },
+  "E_ex(D=4)": {
+   "value": 1.329938742365447,
+   "expected": 1.329938742365447,
+   "diff": 0.0
+  },
+  "coincident_limit": {
+   "E_ex(D=1e-7)": 1.8322321306404175,
+   "E_ex(0)": 1.8322321306404188,
+   "formula": 1.8322321306404188,
+   "diff_small_D": -1.3322676295501878e-15
+  },
+  "segment_V_rotation_invariance_maxdiff": 4.440892098500626e-16,
+  "ok": true
+ },
+ "config": {
+  "order": 5,
+  "box": 20,
+  "big_box": 28,
+  "proj_prec": 1e-05,
+  "eps_poisson": 1e-05,
+  "check_factor": 0.1,
+  "run_larger_box": [],
+  "charge_tol": 1e-10,
+  "min_proj_prec": 1e-08,
+  "budgets": [
+   0.001,
+   0.0001,
+   1e-05
+  ],
+  "native_tols": [
+   1.0,
+   0.1,
+   0.01,
+   0.001,
+   0.0001,
+   1e-05
+  ],
+  "per_decade": 1,
+  "min_loss_level": 1e-14,
+  "sweep_repeats": 1,
+  "final_repeats": 2,
+  "warmup": 1,
+  "guide_eps": 0.001,
+  "guide_crop": 0.001,
+  "phase3": false,
+  "n_line": 65
+ }
+}

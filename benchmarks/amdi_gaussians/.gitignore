@@ -1,0 +1,4 @@
+# console logs of the runs are part of the record (root .gitignore ignores *.log)
+!results/*.log
+# local reruns of the scripts (new timestamped directories); publish by moving a reviewed run
+results/runs/

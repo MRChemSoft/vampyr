@@ -1,0 +1,88 @@
+{"vampyr_module": "<repo>/build/lib/python3.12/site-packages/vampyr/__init__.py", "omp_num_threads": "4", "mrcpp_source": "fetched pinned dependency (FetchContent, cmake/custom/fetch_mrcpp.cmake)"}
+== reference preparation ==
+  scf   0  e_orb=-0.926647549717  dE=-3.635e-01  dphi=3.072e-01  |n-1|=1.3e-15
+  scf   1  e_orb=-0.934439019416  dE=-7.791e-03  dphi=4.374e-02  |n-1|=0.0e+00
+  scf   2  e_orb=-0.925852981155  dE=+8.586e-03  dphi=2.308e-02  |n-1|=4.4e-16
+  scf   3  e_orb=-0.920871782999  dE=+4.981e-03  dphi=9.134e-03  |n-1|=6.7e-16
+  scf   4  e_orb=-0.918950576970  dE=+1.921e-03  dphi=3.175e-03  |n-1|=7.8e-16
+  scf   5  e_orb=-0.918287492236  dE=+6.631e-04  dphi=1.066e-03  |n-1|=4.4e-16
+  scf   6  e_orb=-0.918064242616  dE=+2.232e-04  dphi=3.582e-04  |n-1|=4.4e-16
+  scf   7  e_orb=-0.917989036367  dE=+7.521e-05  dphi=1.214e-04  |n-1|=4.4e-16
+  scf   8  e_orb=-0.917963530796  dE=+2.551e-05  dphi=4.143e-05  |n-1|=2.2e-16
+  scf   9  e_orb=-0.917954828407  dE=+8.702e-06  dphi=1.421e-05  |n-1|=2.2e-16
+  SCF converged=True iters=10 E_tot=-2.8616507442 time=54.8s
+  density: N_raw-2=-1.243e-13  factor=1.000000000000000  N0-2=-1.243e-13
+  E_ref = 2.051484726243  2*J11 = 2.051484726243  diff=+0.00e+00
+  rho0: {'n_nodes': 1480, 'n_leaves': 1296, 'n_roots': 8, 'n_independent_coefs': 2239488, 'n_stored_coefs': 2557440}
+== convergence studies ==
+  Poisson eps=1e-07  E=2.051484731559  dE=+5.32e-09
+  product prec 1e-07: dE=-4.00e-15
+  max reference change 5.32e-09 -> supported budgets [0.001, 0.0001, 1e-05]
+== sweeps ==
+  amdi: path length 184, sigma=1.413e-06, checkpoints 24, full ranking 0.13s
+  normonly: path length 184, sigma=1.413e-06, checkpoints 25, full ranking 0.06s
+  [control] native   param=       0.0  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=1480  t=8.553s (comp 0.009)
+  [sweep] native   param=      10.0  |dE|=8.358e-02  N-N0=+0.0e+00  nodes=8  t=20.805s (comp 0.011)
+  [sweep] native   param=       1.0  |dE|=8.358e-02  N-N0=+0.0e+00  nodes=8  t=21.185s (comp 0.011)
+  [sweep] native   param=       0.1  |dE|=8.358e-02  N-N0=+0.0e+00  nodes=8  t=20.021s (comp 0.009)
+  [sweep] native   param=      0.01  |dE|=5.065e-08  N-N0=+0.0e+00  nodes=264  t=7.328s (comp 0.010)
+  [sweep] native   param=     0.001  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=392  t=7.817s (comp 0.007)
+  [sweep] native   param=    0.0001  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=456  t=7.508s (comp 0.008)
+  [sweep] native   param=     1e-05  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=520  t=7.184s (comp 0.007)
+  [sweep] amdi     param=         0  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=1480  t=9.159s (comp 0.006)
+  [sweep] amdi     param=         1  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=1472  t=9.407s (comp 0.038)
+  [sweep] amdi     param=         5  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=1440  t=8.846s (comp 0.038)
+  [sweep] amdi     param=        46  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=1112  t=7.516s (comp 0.049)
+  [sweep] amdi     param=        74  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=888  t=7.362s (comp 0.042)
+  [sweep] amdi     param=        92  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=744  t=7.275s (comp 0.057)
+  [sweep] amdi     param=       110  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=600  t=6.842s (comp 0.071)
+  [sweep] amdi     param=       114  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=568  t=6.874s (comp 0.050)
+  [sweep] amdi     param=       128  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=456  t=6.289s (comp 0.052)
+  [sweep] amdi     param=       129  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=448  t=6.314s (comp 0.058)
+  [sweep] amdi     param=       132  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=424  t=6.507s (comp 0.054)
+  [sweep] amdi     param=       136  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=392  t=6.311s (comp 0.054)
+  [sweep] amdi     param=       138  |dE|=1.183e-10  N-N0=+0.0e+00  nodes=376  t=6.208s (comp 0.056)
+  [sweep] amdi     param=       144  |dE|=5.612e-10  N-N0=+0.0e+00  nodes=328  t=6.345s (comp 0.058)
+  [sweep] amdi     param=       147  |dE|=1.577e-08  N-N0=+0.0e+00  nodes=304  t=6.003s (comp 0.061)
+  [sweep] amdi     param=       150  |dE|=3.523e-08  N-N0=+0.0e+00  nodes=280  t=6.209s (comp 0.059)
+  [sweep] amdi     param=       154  |dE|=1.005e-06  N-N0=+0.0e+00  nodes=248  t=6.281s (comp 0.061)
+  [sweep] amdi     param=       161  |dE|=8.684e-05  N-N0=+0.0e+00  nodes=192  t=6.442s (comp 0.069)
+  [sweep] amdi     param=       166  |dE|=4.740e-04  N-N0=+0.0e+00  nodes=152  t=9.816s (comp 0.064)
+  [sweep] amdi     param=       172  |dE|=1.511e-03  N-N0=+0.0e+00  nodes=104  t=13.901s (comp 0.064)
+  [sweep] amdi     param=       175  |dE|=2.063e-03  N-N0=+0.0e+00  nodes=80  t=13.490s (comp 0.065)
+  [sweep] amdi     param=       180  |dE|=3.402e-02  N-N0=+0.0e+00  nodes=40  t=16.776s (comp 0.066)
+  [sweep] amdi     param=       181  |dE|=4.411e-02  N-N0=+0.0e+00  nodes=32  t=19.268s (comp 0.070)
+  [sweep] amdi     param=       184  |dE|=8.358e-02  N-N0=+0.0e+00  nodes=8  t=18.795s (comp 0.072)
+  [sweep] normonly param=         0  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=1480  t=7.230s (comp 0.009)
+  [sweep] normonly param=         1  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=1472  t=7.129s (comp 0.031)
+  [sweep] normonly param=        17  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=1344  t=7.233s (comp 0.042)
+  [sweep] normonly param=        46  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=1112  t=7.001s (comp 0.057)
+  [sweep] normonly param=        50  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=1080  t=6.887s (comp 0.043)
+  [sweep] normonly param=        74  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=888  t=6.615s (comp 0.044)
+  [sweep] normonly param=        92  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=744  t=6.588s (comp 0.048)
+  [sweep] normonly param=       110  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=600  t=6.351s (comp 0.050)
+  [sweep] normonly param=       115  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=560  t=6.303s (comp 0.051)
+  [sweep] normonly param=       128  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=456  t=6.269s (comp 0.054)
+  [sweep] normonly param=       129  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=448  t=6.203s (comp 0.054)
+  [sweep] normonly param=       132  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=424  t=6.244s (comp 0.055)
+  [sweep] normonly param=       136  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=392  t=6.337s (comp 0.055)
+  [sweep] normonly param=       138  |dE|=1.183e-10  N-N0=+0.0e+00  nodes=376  t=6.094s (comp 0.058)
+  [sweep] normonly param=       144  |dE|=5.612e-10  N-N0=+0.0e+00  nodes=328  t=6.133s (comp 0.057)
+  [sweep] normonly param=       147  |dE|=1.459e-08  N-N0=+0.0e+00  nodes=304  t=6.146s (comp 0.057)
+  [sweep] normonly param=       150  |dE|=3.423e-08  N-N0=+0.0e+00  nodes=280  t=6.238s (comp 0.059)
+  [sweep] normonly param=       154  |dE|=1.111e-06  N-N0=+0.0e+00  nodes=248  t=5.950s (comp 0.061)
+  [sweep] normonly param=       161  |dE|=8.684e-05  N-N0=+0.0e+00  nodes=192  t=6.393s (comp 0.061)
+  [sweep] normonly param=       166  |dE|=4.740e-04  N-N0=+0.0e+00  nodes=152  t=9.082s (comp 0.066)
+  [sweep] normonly param=       172  |dE|=1.545e-03  N-N0=+0.0e+00  nodes=104  t=15.416s (comp 0.066)
+  [sweep] normonly param=       175  |dE|=2.063e-03  N-N0=+0.0e+00  nodes=80  t=14.628s (comp 0.075)
+  [sweep] normonly param=       180  |dE|=3.402e-02  N-N0=+0.0e+00  nodes=40  t=16.370s (comp 0.065)
+  [sweep] normonly param=       181  |dE|=4.411e-02  N-N0=+0.0e+00  nodes=32  t=20.989s (comp 0.071)
+  [sweep] normonly param=       184  |dE|=8.358e-02  N-N0=+0.0e+00  nodes=8  t=17.810s (comp 0.070)
+  poisson recheck native 0.001: dE main -4.441e-16  tight -1.050e-12
+  poisson recheck amdi 1: dE main -4.441e-16  tight +0.000e+00
+== final timing of 4 selected configurations (2 repeats, interleaved) ==
+  native        1e-05  t_total median 6.198s [6.190,6.207]  |dE|=4.44e-16  roles=['best@0.001', 'best@0.0001', 'best@1e-05']
+  amdi            147  t_total median 6.030s [5.989,6.070]  |dE|=1.58e-08  roles=['best@0.001', 'best@0.0001', 'best@1e-05']
+  normonly        154  t_total median 5.974s [5.852,6.096]  |dE|=1.11e-06  roles=['best@0.001', 'best@0.0001', 'best@1e-05']
+  native          0.0  t_total median 7.065s [7.043,7.086]  |dE|=0.00e+00  roles=['unpruned']
+done in 899.5s -> benchmarks/amdi_helium/results/smoke

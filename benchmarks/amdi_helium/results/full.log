@@ -1,0 +1,163 @@
+{"vampyr_module": "<repo>/build/lib/python3.12/site-packages/vampyr/__init__.py", "omp_num_threads": "4", "mrcpp_source": "fetched pinned dependency (FetchContent, cmake/custom/fetch_mrcpp.cmake)"}
+== reference preparation ==
+  scf   0  e_orb=-0.926649015249  dE=-3.635e-01  dphi=3.072e-01  |n-1|=2.2e-16
+  scf   1  e_orb=-0.934441206075  dE=-7.792e-03  dphi=4.374e-02  |n-1|=6.7e-16
+  scf   2  e_orb=-0.925856450581  dE=+8.585e-03  dphi=2.308e-02  |n-1|=1.2e-15
+  scf   3  e_orb=-0.920876123774  dE=+4.980e-03  dphi=9.135e-03  |n-1|=2.2e-16
+  scf   4  e_orb=-0.918955214301  dE=+1.921e-03  dphi=3.175e-03  |n-1|=1.4e-15
+  scf   5  e_orb=-0.918292228086  dE=+6.630e-04  dphi=1.066e-03  |n-1|=1.2e-15
+  scf   6  e_orb=-0.918069036527  dE=+2.232e-04  dphi=3.583e-04  |n-1|=1.8e-15
+  scf   7  e_orb=-0.917993835756  dE=+7.520e-05  dphi=1.214e-04  |n-1|=7.8e-16
+  scf   8  e_orb=-0.917968332780  dE=+2.550e-05  dphi=4.145e-05  |n-1|=1.6e-15
+  scf   9  e_orb=-0.917959630534  dE=+8.702e-06  dphi=1.422e-05  |n-1|=2.2e-16
+  scf  10  e_orb=-0.917956647839  dE=+2.983e-06  dphi=4.893e-06  |n-1|=3.3e-16
+  scf  11  e_orb=-0.917955622396  dE=+1.025e-06  dphi=1.687e-06  |n-1|=2.2e-16
+  scf  12  e_orb=-0.917955269153  dE=+3.532e-07  dphi=5.823e-07  |n-1|=1.6e-15
+  SCF converged=True iters=13 E_tot=-2.8616795741 time=141.5s
+  density: N_raw-2=-1.175e-13  factor=1.000000000000000  N0-2=-1.175e-13
+  E_ref = 2.051538139171  2*J11 = 2.051538139171  diff=+0.00e+00
+  rho0: {'n_nodes': 3080, 'n_leaves': 2696, 'n_roots': 8, 'n_independent_coefs': 4658688, 'n_stored_coefs': 5322240}
+== convergence studies ==
+  Poisson eps=1e-07  E=2.051538144494  dE=+5.32e-09
+  product prec 1e-08: dE=+8.09e-13
+  orbital_precision {'prec': 1.0000000000000002e-06, 'box': 20}: converged=True dE=-5.72e-07
+  larger_box {'prec': 1e-05, 'box': 32}: converged=True dE=+2.19e-07
+  max reference change 5.72e-07 -> supported budgets [0.001, 0.0001, 1e-05]
+== sweeps ==
+  amdi: path length 384, sigma=1.460e-07, checkpoints 39, full ranking 0.20s
+  normonly: path length 384, sigma=1.460e-07, checkpoints 39, full ranking 0.17s
+  [control] native   param=       0.0  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=3080  t=7.522s (comp 0.014)
+  [sweep] native   param=      10.0  |dE|=8.359e-02  N-N0=+0.0e+00  nodes=8  t=17.824s (comp 0.015)
+  [sweep] native   param=4.641588833612779  |dE|=8.359e-02  N-N0=+0.0e+00  nodes=8  t=17.669s (comp 0.018)
+  [sweep] native   param=2.154434690031884  |dE|=8.359e-02  N-N0=+0.0e+00  nodes=8  t=18.127s (comp 0.017)
+  [sweep] native   param=       1.0  |dE|=8.359e-02  N-N0=+0.0e+00  nodes=8  t=17.951s (comp 0.018)
+  [sweep] native   param=0.464158883361278  |dE|=8.359e-02  N-N0=+0.0e+00  nodes=8  t=17.996s (comp 0.016)
+  [sweep] native   param=0.21544346900318845  |dE|=8.359e-02  N-N0=+0.0e+00  nodes=8  t=18.060s (comp 0.018)
+  [sweep] native   param=       0.1  |dE|=8.359e-02  N-N0=+0.0e+00  nodes=8  t=17.799s (comp 0.017)
+  [sweep] native   param=0.04641588833612782  |dE|=6.179e-04  N-N0=+0.0e+00  nodes=136  t=10.462s (comp 0.019)
+  [sweep] native   param=0.021544346900318846  |dE|=2.957e-06  N-N0=+0.0e+00  nodes=200  t=5.825s (comp 0.017)
+  [sweep] native   param=      0.01  |dE|=5.068e-08  N-N0=+0.0e+00  nodes=264  t=6.021s (comp 0.017)
+  [sweep] native   param=0.004641588833612782  |dE|=5.704e-10  N-N0=+0.0e+00  nodes=328  t=6.147s (comp 0.017)
+  [sweep] native   param=0.0021544346900318843  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=392  t=6.238s (comp 0.017)
+  [sweep] native   param=     0.001  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=392  t=6.303s (comp 0.017)
+  [sweep] native   param=0.0004641588833612782  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=456  t=6.257s (comp 0.017)
+  [sweep] native   param=0.00021544346900318867  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=456  t=6.278s (comp 0.017)
+  [sweep] native   param=    0.0001  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=520  t=6.343s (comp 0.017)
+  [sweep] native   param=4.641588833612782e-05  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=520  t=6.225s (comp 0.017)
+  [sweep] native   param=2.1544346900318867e-05  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=584  t=6.264s (comp 0.017)
+  [sweep] native   param=     1e-05  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=584  t=6.225s (comp 0.018)
+  [sweep] native   param=4.641588833612782e-06  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=968  t=6.654s (comp 0.018)
+  [sweep] native   param=2.1544346900318865e-06  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=1352  t=6.843s (comp 0.018)
+  [sweep] native   param=     1e-06  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=1352  t=6.883s (comp 0.018)
+  [sweep] amdi     param=         0  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=3080  t=7.505s (comp 0.012)
+  [sweep] amdi     param=        48  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=2696  t=7.637s (comp 0.069)
+  [sweep] amdi     param=        51  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=2672  t=7.504s (comp 0.073)
+  [sweep] amdi     param=        62  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=2584  t=7.448s (comp 0.071)
+  [sweep] amdi     param=        96  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=2312  t=7.228s (comp 0.081)
+  [sweep] amdi     param=       129  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=2048  t=7.206s (comp 0.092)
+  [sweep] amdi     param=       192  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=1544  t=7.208s (comp 0.107)
+  [sweep] amdi     param=       230  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=1240  t=7.028s (comp 0.119)
+  [sweep] amdi     param=       241  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=1152  t=6.988s (comp 0.125)
+  [sweep] amdi     param=       254  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=1048  t=6.939s (comp 0.125)
+  [sweep] amdi     param=       269  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=928  t=6.814s (comp 0.129)
+  [sweep] amdi     param=       273  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=896  t=6.794s (comp 0.128)
+  [sweep] amdi     param=       283  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=816  t=6.653s (comp 0.131)
+  [sweep] amdi     param=       307  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=624  t=6.451s (comp 0.131)
+  [sweep] amdi     param=       314  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=568  t=6.430s (comp 0.133)
+  [sweep] amdi     param=       320  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=520  t=6.370s (comp 0.133)
+  [sweep] amdi     param=       322  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=504  t=6.390s (comp 0.137)
+  [sweep] amdi     param=       326  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=472  t=6.338s (comp 0.136)
+  [sweep] amdi     param=       328  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=456  t=6.523s (comp 0.139)
+  [sweep] amdi     param=       329  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=448  t=6.642s (comp 0.137)
+  [sweep] amdi     param=       334  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=408  t=6.469s (comp 0.138)
+  [sweep] amdi     param=       336  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=392  t=6.869s (comp 0.151)
+  [sweep] amdi     param=       337  |dE|=5.550e-11  N-N0=+0.0e+00  nodes=384  t=6.673s (comp 0.144)
+  [sweep] amdi     param=       342  |dE|=4.053e-10  N-N0=+0.0e+00  nodes=344  t=6.716s (comp 0.140)
+  [sweep] amdi     param=       344  |dE|=5.704e-10  N-N0=+0.0e+00  nodes=328  t=6.460s (comp 0.149)
+  [sweep] amdi     param=       345  |dE|=4.796e-09  N-N0=+0.0e+00  nodes=320  t=6.808s (comp 0.156)
+  [sweep] amdi     param=       346  |dE|=9.203e-09  N-N0=+0.0e+00  nodes=312  t=6.273s (comp 0.141)
+  [sweep] amdi     param=       350  |dE|=3.526e-08  N-N0=+0.0e+00  nodes=280  t=6.162s (comp 0.141)
+  [sweep] amdi     param=       352  |dE|=5.068e-08  N-N0=+0.0e+00  nodes=264  t=6.173s (comp 0.141)
+  [sweep] amdi     param=       354  |dE|=1.129e-06  N-N0=+0.0e+00  nodes=248  t=6.138s (comp 0.145)
+  [sweep] amdi     param=       359  |dE|=2.795e-06  N-N0=+0.0e+00  nodes=208  t=6.065s (comp 0.145)
+  [sweep] amdi     param=       361  |dE|=8.686e-05  N-N0=+0.0e+00  nodes=192  t=6.544s (comp 0.145)
+  [sweep] amdi     param=       365  |dE|=3.996e-04  N-N0=+0.0e+00  nodes=160  t=8.773s (comp 0.143)
+  [sweep] amdi     param=       366  |dE|=4.741e-04  N-N0=+0.0e+00  nodes=152  t=9.346s (comp 0.151)
+  [sweep] amdi     param=       372  |dE|=1.511e-03  N-N0=+0.0e+00  nodes=104  t=15.597s (comp 0.157)
+  [sweep] amdi     param=       376  |dE|=2.194e-03  N-N0=+0.0e+00  nodes=72  t=12.442s (comp 0.148)
+  [sweep] amdi     param=       377  |dE|=4.558e-03  N-N0=+0.0e+00  nodes=64  t=17.803s (comp 0.150)
+  [sweep] amdi     param=       381  |dE|=4.411e-02  N-N0=+0.0e+00  nodes=32  t=19.589s (comp 0.150)
+  [sweep] amdi     param=       384  |dE|=8.359e-02  N-N0=+0.0e+00  nodes=8  t=18.047s (comp 0.150)
+  [sweep] normonly param=         0  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=3080  t=7.541s (comp 0.013)
+  [sweep] normonly param=        93  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=2336  t=7.766s (comp 0.082)
+  [sweep] normonly param=        96  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=2312  t=7.567s (comp 0.081)
+  [sweep] normonly param=       134  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=2008  t=7.462s (comp 0.097)
+  [sweep] normonly param=       173  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=1696  t=7.297s (comp 0.110)
+  [sweep] normonly param=       192  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=1544  t=7.163s (comp 0.117)
+  [sweep] normonly param=       210  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=1400  t=7.073s (comp 0.124)
+  [sweep] normonly param=       230  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=1240  t=7.018s (comp 0.131)
+  [sweep] normonly param=       241  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=1152  t=6.944s (comp 0.131)
+  [sweep] normonly param=       254  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=1048  t=7.075s (comp 0.130)
+  [sweep] normonly param=       269  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=928  t=6.836s (comp 0.136)
+  [sweep] normonly param=       273  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=896  t=6.772s (comp 0.134)
+  [sweep] normonly param=       283  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=816  t=6.680s (comp 0.134)
+  [sweep] normonly param=       307  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=624  t=6.477s (comp 0.138)
+  [sweep] normonly param=       314  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=568  t=7.169s (comp 0.139)
+  [sweep] normonly param=       320  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=520  t=6.370s (comp 0.137)
+  [sweep] normonly param=       322  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=504  t=6.378s (comp 0.139)
+  [sweep] normonly param=       326  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=472  t=6.425s (comp 0.140)
+  [sweep] normonly param=       328  |dE|=0.000e+00  N-N0=+0.0e+00  nodes=456  t=6.346s (comp 0.140)
+  [sweep] normonly param=       329  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=448  t=6.391s (comp 0.140)
+  [sweep] normonly param=       334  |dE|=4.441e-16  N-N0=+0.0e+00  nodes=408  t=6.375s (comp 0.141)
+  [sweep] normonly param=       336  |dE|=8.882e-16  N-N0=+0.0e+00  nodes=392  t=6.390s (comp 0.141)
+  [sweep] normonly param=       337  |dE|=5.550e-11  N-N0=+0.0e+00  nodes=384  t=6.311s (comp 0.141)
+  [sweep] normonly param=       342  |dE|=4.053e-10  N-N0=+0.0e+00  nodes=344  t=6.244s (comp 0.143)
+  [sweep] normonly param=       344  |dE|=5.704e-10  N-N0=+0.0e+00  nodes=328  t=6.301s (comp 0.146)
+  [sweep] normonly param=       345  |dE|=4.796e-09  N-N0=+0.0e+00  nodes=320  t=6.239s (comp 0.145)
+  [sweep] normonly param=       346  |dE|=9.203e-09  N-N0=+0.0e+00  nodes=312  t=6.248s (comp 0.144)
+  [sweep] normonly param=       350  |dE|=3.526e-08  N-N0=+0.0e+00  nodes=280  t=6.187s (comp 0.148)
+  [sweep] normonly param=       352  |dE|=5.068e-08  N-N0=+0.0e+00  nodes=264  t=6.112s (comp 0.147)
+  [sweep] normonly param=       354  |dE|=1.129e-06  N-N0=+0.0e+00  nodes=248  t=6.045s (comp 0.146)
+  [sweep] normonly param=       359  |dE|=2.795e-06  N-N0=+0.0e+00  nodes=208  t=5.991s (comp 0.147)
+  [sweep] normonly param=       361  |dE|=8.686e-05  N-N0=+0.0e+00  nodes=192  t=6.531s (comp 0.147)
+  [sweep] normonly param=       365  |dE|=3.996e-04  N-N0=+0.0e+00  nodes=160  t=8.775s (comp 0.147)
+  [sweep] normonly param=       366  |dE|=4.741e-04  N-N0=+0.0e+00  nodes=152  t=9.326s (comp 0.148)
+  [sweep] normonly param=       372  |dE|=1.538e-03  N-N0=+0.0e+00  nodes=104  t=14.631s (comp 0.150)
+  [sweep] normonly param=       376  |dE|=2.194e-03  N-N0=+0.0e+00  nodes=72  t=12.460s (comp 0.151)
+  [sweep] normonly param=       377  |dE|=4.558e-03  N-N0=+0.0e+00  nodes=64  t=17.915s (comp 0.154)
+  [sweep] normonly param=       381  |dE|=4.411e-02  N-N0=+0.0e+00  nodes=32  t=19.446s (comp 0.153)
+  [sweep] normonly param=       384  |dE|=8.359e-02  N-N0=+0.0e+00  nodes=8  t=17.723s (comp 0.151)
+  [refine] native   param=0.02782559402207126  |dE|=6.179e-04  N-N0=+0.0e+00  nodes=136  t=10.378s (comp 0.017)
+  [refine] native   param=0.03593813663804629  |dE|=6.179e-04  N-N0=+0.0e+00  nodes=136  t=10.505s (comp 0.017)
+  [refine] native   param=0.05994842503189412  |dE|=2.194e-03  N-N0=+0.0e+00  nodes=72  t=12.279s (comp 0.017)
+  [refine] native   param=0.07742636826811274  |dE|=8.359e-02  N-N0=+0.0e+00  nodes=8  t=17.645s (comp 0.016)
+  [refine] amdi     param=       360  |dE|=2.957e-06  N-N0=+0.0e+00  nodes=200  t=6.005s (comp 0.142)
+  [refine] amdi     param=       362  |dE|=1.666e-04  N-N0=+0.0e+00  nodes=184  t=7.132s (comp 0.144)
+  [refine] amdi     param=       364  |dE|=3.209e-04  N-N0=+0.0e+00  nodes=168  t=8.192s (comp 0.140)
+  [refine] amdi     param=       368  |dE|=6.179e-04  N-N0=+0.0e+00  nodes=136  t=10.495s (comp 0.145)
+  [refine] amdi     param=       370  |dE|=1.108e-03  N-N0=+0.0e+00  nodes=120  t=13.114s (comp 0.148)
+  [refine] normonly param=       360  |dE|=2.957e-06  N-N0=+0.0e+00  nodes=200  t=6.009s (comp 0.145)
+  [refine] normonly param=       362  |dE|=1.666e-04  N-N0=+0.0e+00  nodes=184  t=7.095s (comp 0.146)
+  [refine] normonly param=       364  |dE|=3.245e-04  N-N0=+0.0e+00  nodes=168  t=8.200s (comp 0.149)
+  [refine] normonly param=       368  |dE|=6.179e-04  N-N0=+0.0e+00  nodes=136  t=10.509s (comp 0.149)
+  [refine] normonly param=       370  |dE|=1.108e-03  N-N0=+0.0e+00  nodes=120  t=13.172s (comp 0.149)
+  [match-search] native   param=0.014677992676220698  |dE|=5.068e-08  N-N0=+0.0e+00  nodes=264  t=6.039s (comp 0.017)
+  [match-search] native   param=0.01778279410038923  |dE|=5.068e-08  N-N0=+0.0e+00  nodes=264  t=5.947s (comp 0.017)
+  [match-search] native   param=0.019573417814876606  |dE|=2.957e-06  N-N0=+0.0e+00  nodes=200  t=6.235s (comp 0.017)
+  [match-search] native   param=0.018656635785769128  |dE|=2.957e-06  N-N0=+0.0e+00  nodes=200  t=5.841s (comp 0.017)
+  [match-search] native   param=0.018214475363959454  |dE|=2.957e-06  N-N0=+0.0e+00  nodes=200  t=5.809s (comp 0.017)
+  poisson recheck native 0.0001: dE main -4.441e-16  tight +1.897e-12
+  poisson recheck native 0.018656635785769128: dE main -2.957e-06  tight -2.959e-06
+  poisson recheck native 0.07742636826811274: dE main +8.359e-02  tight +8.359e-02
+  poisson recheck amdi 51: dE main -4.441e-16  tight +0.000e+00
+  poisson recheck amdi 346: dE main +9.203e-09  tight +9.163e-09
+  poisson recheck amdi 384: dE main +8.359e-02  tight +8.359e-02
+== final timing of 7 selected configurations (5 repeats, interleaved) ==
+  native   0.018214475363959454  t_total median 5.761s [5.725,5.889]  |dE|=2.96e-06  roles=['best@0.001', 'best@0.0001', 'best@1e-05']
+  amdi            360  t_total median 5.941s [5.851,6.202]  |dE|=2.96e-06  roles=['best@0.001', 'best@0.0001', 'match@0.0001', 'best@1e-05', 'match@1e-05']
+  normonly        359  t_total median 5.956s [5.879,6.060]  |dE|=2.79e-06  roles=['best@0.001', 'best@0.0001', 'best@1e-05']
+  native   0.04641588833612782  t_total median 10.321s [10.231,10.395]  |dE|=6.18e-04  roles=['match@0.001']
+  amdi            368  t_total median 10.437s [10.343,10.985]  |dE|=6.18e-04  roles=['match@0.001']
+  native   0.021544346900318846  t_total median 5.815s [5.740,6.088]  |dE|=2.96e-06  roles=['match@0.0001', 'match@1e-05']
+  native          0.0  t_total median 7.472s [7.422,7.599]  |dE|=0.00e+00  roles=['unpruned']
+done in 5275.2s -> benchmarks/amdi_helium/results/full

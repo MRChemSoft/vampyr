@@ -1,0 +1,8 @@
+== identity pass, state k=0
+    identity on grid eta0         (4, -1, 0, -2): lin -1.226e-18 quad +1.058e-23 | tight lin -1.224e-18 quad +1.058e-23
+    identity on grid eta1         (3, 1, -1, -1): lin -5.526e-18 quad +3.240e-21 | tight lin -5.547e-18 quad +3.240e-21
+    identity on grid q25_rank66   (5, 0, -1, 0): lin -2.984e-19 quad +1.061e-22 | tight lin -2.981e-19 quad +1.061e-22
+    identity on grid q50_rank132  (1, -3, 0, 0): lin +5.183e-17 quad +1.242e-19 | tight lin +3.200e-17 quad +1.242e-19
+    identity on grid q75_rank197  (0, -2, 1, -1): lin -8.580e-16 quad +3.758e-18 | tight lin -8.360e-16 quad +3.758e-18
+    identity on grid q100_rank263 (1, -2, 0, -1): lin -8.796e-15 quad +2.881e-17 | tight lin -8.739e-15 quad +2.881e-17
+== identity pass, state k=288

@@ -1,0 +1,276 @@
+{
+ "command": "<repo>/build/lib/python3.12/site-packages/vampyr/amdi_divergence.py --ref benchmarks/amdi_helium/results/full --out benchmarks/amdi_helium/results/divergence",
+ "environment": {
+  "python": "3.12.16 (main, Oct 26 2026, 11:52:02) [Clang 21.1.8 ]",
+  "executable": "<python-env>/bin/python",
+  "platform": "macOS-15.7.7-x86_64-i386-64bit",
+  "machine": "x86_64",
+  "processor": "i386",
+  "cpu_count": 8,
+  "omp_num_threads": "4",
+  "numpy": "2.5.5",
+  "vampyr_module": "<repo>/build/lib/python3.12/site-packages/vampyr/__init__.py",
+  "vampyr_extension": [],
+  "vampyr_version": "0.3a0",
+  "mrcpp_version_reported": "1.6.0-alpha",
+  "cpu_brand": "Intel(R) Core(TM) i5-8257U CPU @ 1.40GHz",
+  "vampyr_git": {
+   "path": "<repo>",
+   "commit": "d4be4b910bf9abd1179b9704931d4fa0b006e637",
+   "branch": "amdi",
+   "dirty": true,
+   "describe": "d4be4b9"
+  },
+  "mrcpp_source": "fetched pinned dependency (FetchContent, cmake/custom/fetch_mrcpp.cmake)",
+  "mrcpp_git": {
+   "path": "<repo>/build/_deps/mrcpp-src",
+   "commit": "8ea7876d458d67a45dbc84c95bdfc9ed062ce677",
+   "branch": "HEAD",
+   "dirty": false,
+   "describe": "v1.0.0-593-g8ea7876"
+  },
+  "cmake_CMAKE_BUILD_TYPE": "Release",
+  "cmake_CMAKE_CXX_COMPILER": "<python-env>/bin/c++",
+  "cmake_MRCPP_DIR": "MRCPP_DIR-NOTFOUND"
+ },
+ "ref_dir": "benchmarks/amdi_helium/results/full",
+ "reference_check": {
+  "N0": 1.9999999999998825,
+  "N0_archived": 1.9999999999998825,
+  "E_ref": 2.0515381391709497,
+  "E_ref_archived": 2.0515381391709497,
+  "E_ref_diff": 0.0,
+  "counts": {
+   "n_nodes": 3080,
+   "n_leaves": 2696,
+   "n_roots": 8,
+   "n_independent_coefs": 4658688,
+   "n_stored_coefs": 5322240
+  },
+  "counts_archived": {
+   "n_nodes": 3080,
+   "n_leaves": 2696,
+   "n_roots": 8,
+   "n_independent_coefs": 4658688,
+   "n_stored_coefs": 5322240
+  },
+  "counts_match": true,
+  "mra": {
+   "order": 5,
+   "box": 20,
+   "eps_poisson": 1e-06
+  },
+  "archived_environment": {
+   "vampyr_git": {
+    "path": "<repo>",
+    "commit": "698091ed33ae6b47b256195d1a96fe272c2f7a9e",
+    "branch": "amdi",
+    "dirty": true,
+    "describe": "698091e-dirty"
+   },
+   "mrcpp_git": {
+    "path": "<repo>/build/_deps/mrcpp-src",
+    "commit": "8ea7876d458d67a45dbc84c95bdfc9ed062ce677",
+    "branch": "HEAD",
+    "dirty": false,
+    "describe": "v1.0.0-593-g8ea7876"
+   },
+   "mrcpp_source": "fetched pinned dependency (FetchContent, cmake/custom/fetch_mrcpp.cmake)"
+  },
+  "ok": true
+ },
+ "order_independence": {
+  "n_nodes": 344,
+  "n_steps": 25,
+  "n_permutations": 5,
+  "identical": true,
+  "n_disagreements_on_small_tree": 9
+ },
+ "walk_time_s": 4.14944273600122,
+ "n_path_eta0": 384,
+ "walk_matches_archived_eta0_path": true,
+ "n_disagreements": 257,
+ "agreement_intervals": [
+  [
+   72,
+   72
+  ],
+  [
+   76,
+   76
+  ],
+  [
+   84,
+   84
+  ],
+  [
+   86,
+   86
+  ],
+  [
+   92,
+   92
+  ],
+  [
+   94,
+   95
+  ],
+  [
+   178,
+   179
+  ],
+  [
+   181,
+   181
+  ],
+  [
+   183,
+   183
+  ],
+  [
+   185,
+   187
+  ],
+  [
+   189,
+   192
+  ],
+  [
+   199,
+   199
+  ],
+  [
+   204,
+   205
+  ],
+  [
+   209,
+   210
+  ],
+  [
+   213,
+   213
+  ],
+  [
+   215,
+   216
+  ],
+  [
+   223,
+   223
+  ],
+  [
+   229,
+   231
+  ],
+  [
+   236,
+   242
+  ],
+  [
+   246,
+   249
+  ],
+  [
+   254,
+   256
+  ],
+  [
+   262,
+   262
+  ],
+  [
+   265,
+   272
+  ],
+  [
+   274,
+   274
+  ],
+  [
+   277,
+   278
+  ],
+  [
+   281,
+   281
+  ],
+  [
+   287,
+   287
+  ],
+  [
+   289,
+   289
+  ],
+  [
+   291,
+   291
+  ],
+  [
+   293,
+   296
+  ],
+  [
+   302,
+   302
+  ],
+  [
+   310,
+   315
+  ],
+  [
+   318,
+   322
+  ],
+  [
+   324,
+   328
+  ],
+  [
+   334,
+   338
+  ],
+  [
+   341,
+   362
+  ],
+  [
+   364,
+   370
+  ],
+  [
+   372,
+   383
+  ]
+ ],
+ "selected_states": [
+  [
+   0,
+   "first"
+  ],
+  [
+   1,
+   "first"
+  ],
+  [
+   2,
+   "first"
+  ],
+  [
+   96,
+   "first after 25%"
+  ],
+  [
+   193,
+   "first after 50%"
+  ],
+  [
+   288,
+   "first after 75%"
+  ]
+ ],
+ "eps_main": 1e-06,
+ "eps_tight": 1e-07,
+ "wall_time_s": 1521.0768708340038
+}

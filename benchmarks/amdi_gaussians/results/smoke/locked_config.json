@@ -1,0 +1,33 @@
+{
+ "order": 5,
+ "box": 20,
+ "big_box": 28,
+ "proj_prec": 1e-05,
+ "eps_poisson": 1e-05,
+ "check_factor": 0.1,
+ "run_larger_box": [],
+ "charge_tol": 1e-10,
+ "min_proj_prec": 1e-08,
+ "budgets": [
+  0.001,
+  0.0001,
+  1e-05
+ ],
+ "native_tols": [
+  1.0,
+  0.1,
+  0.01,
+  0.001,
+  0.0001,
+  1e-05
+ ],
+ "per_decade": 1,
+ "min_loss_level": 1e-14,
+ "sweep_repeats": 1,
+ "final_repeats": 2,
+ "warmup": 1,
+ "guide_eps": 0.001,
+ "guide_crop": 0.001,
+ "phase3": false,
+ "n_line": 65
+}

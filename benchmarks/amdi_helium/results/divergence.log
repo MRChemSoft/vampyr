@@ -1,0 +1,32 @@
+reference check ok=True: N0-2=-1.17e-13  E_ref=2.051538139171 (archived diff +0.0e+00)  nodes=3080
+order-independence check: {'n_nodes': 344, 'n_steps': 25, 'n_permutations': 5, 'identical': True, 'n_disagreements_on_small_tree': 9}
+walk: 384 states, 257 disagreements, matches archived eta=0 path: True
+== state k=0 (first): eta0 -> (4, -1, 0, -2), eta1 -> (3, 1, -1, -1)  [different decision]
+  state k=0: T has 3080 nodes, E_T(main)=2.0515381391709  (106.0s)
+    eta0       (4, -1, 0, -2)  |drho|=1.845e-10  dE_mT=-4.441e-16  identity=-9.621e-20  |dV|=5.792e-15  N-2=-1.2e-13
+    eta1       (3, 1, -1, -1)  |drho|=1.555e-09  dE_mT=-4.441e-16  identity=-2.322e-19  |dV|=6.074e-15  N-2=-1.2e-13
+    q25_rank66 (5, 0, -1, 0)  |drho|=1.181e-09  dE_mT=-4.441e-16  identity=-1.394e-20  |dV|=6.756e-15  N-2=-1.2e-13
+    q50_rank132 (1, -3, 0, 0)  |drho|=2.409e-09  dE_mT=+0.000e+00  identity=+5.033e-20  |dV|=1.854e-15  N-2=-1.2e-13
+    q75_rank197 (0, -2, 1, -1)  |drho|=6.899e-09  dE_mT=+0.000e+00  identity=-5.344e-21  |dV|=1.091e-15  N-2=-1.2e-13
+    q100_rank263 (1, -2, 0, -1)  |drho|=3.688e-08  dE_mT=-4.441e-16  identity=+5.366e-19  |dV|=5.755e-15  N-2=-1.2e-13
+== state k=1 (first): eta0 -> (4, 0, -2, -1), eta1 -> (3, 1, -1, -1)  [different decision]
+  state k=1: T has 3072 nodes, E_T(main)=2.0515381391709  (71.7s)
+    eta0       (4, 0, -2, -1)  |drho|=1.845e-10  dE_mT=+4.441e-16  identity=+1.119e-20  |dV|=4.287e-15  N-2=-1.2e-13
+    eta1       (3, 1, -1, -1)  |drho|=1.555e-09  dE_mT=+4.441e-16  identity=-2.322e-19  |dV|=6.263e-15  N-2=-1.2e-13
+== state k=2 (first): eta0 -> (4, -2, 0, 0), eta1 -> (3, 1, -1, -1)  [different decision]
+  state k=2: T has 3064 nodes, E_T(main)=2.0515381391709  (67.0s)
+    eta0       (4, -2, 0, 0)  |drho|=1.845e-10  dE_mT=+0.000e+00  identity=-4.366e-20  |dV|=5.853e-15  N-2=-1.2e-13
+    eta1       (3, 1, -1, -1)  |drho|=1.555e-09  dE_mT=-8.882e-16  identity=-2.322e-19  |dV|=5.341e-15  N-2=-1.2e-13
+== state k=96 (first after 25%): eta0 -> (2, -2, 1, -1), eta1 -> (0, 1, 1, 0)  [different decision]
+  state k=96: T has 2312 nodes, E_T(main)=2.0515381391709  (66.4s)
+    eta0       (2, -2, 1, -1)  |drho|=1.794e-09  dE_mT=-4.441e-16  identity=-6.201e-19  |dV|=5.288e-15  N-2=-1.2e-13
+    eta1       (0, 1, 1, 0)  |drho|=6.899e-09  dE_mT=-8.882e-16  identity=+2.292e-20  |dV|=3.972e-15  N-2=-1.2e-13
+== state k=193 (first after 50%): eta0 -> (0, -2, 0, 1), eta1 -> (0, 1, 1, -1)  [symmetry-equivalent sites (tied score)]
+  state k=193: T has 1536 nodes, E_T(main)=2.0515381391709  (56.1s)
+    eta0       (0, -2, 0, 1)  |drho|=6.899e-09  dE_mT=+0.000e+00  identity=+4.257e-20  |dV|=1.422e-15  N-2=-1.2e-13
+    eta1       (0, 1, 1, -1)  |drho|=6.899e-09  dE_mT=+0.000e+00  identity=+4.889e-21  |dV|=7.547e-16  N-2=-1.2e-13
+== state k=288 (first after 75%): eta0 -> (-1, 0, -1, 1), eta1 -> (-1, -1, -2, 0)  [symmetry-equivalent sites (tied score)]
+  state k=288: T has 776 nodes, E_T(main)=2.0515381391709  (50.0s)
+    eta0       (-1, 0, -1, 1)  |drho|=1.290e-07  dE_mT=+0.000e+00  identity=-1.023e-20  |dV|=7.068e-16  N-2=-1.2e-13
+    eta1       (-1, -1, -2, 0)  |drho|=1.290e-07  dE_mT=+4.441e-16  identity=+1.432e-21  |dV|=8.621e-16  N-2=-1.2e-13
+done in 1521s -> benchmarks/amdi_helium/results/divergence

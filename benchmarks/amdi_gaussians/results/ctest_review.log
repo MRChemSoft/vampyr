@@ -1,0 +1,91 @@
+$ cd build && OMP_NUM_THREADS=4 ctest --output-on-failure   (Mon Dec 28 09:38:54 +03 2026)
+Test project <repo>/build
+      Start  1: amdi_3d
+ 1/27 Test  #1: amdi_3d ..........................   Passed   99.12 sec
+      Start  2: amdi_extensions
+ 2/27 Test  #2: amdi_extensions ..................   Passed   27.40 sec
+      Start  3: arithmetics_1d
+ 3/27 Test  #3: arithmetics_1d ...................   Passed   14.21 sec
+      Start  4: arithmetics_3d
+ 4/27 Test  #4: arithmetics_3d ...................   Passed   13.96 sec
+      Start  5: basis
+ 5/27 Test  #5: basis ............................   Passed   15.42 sec
+      Start  6: complex_1d
+ 6/27 Test  #6: complex_1d .......................   Passed   13.90 sec
+      Start  7: complex_3d
+ 7/27 Test  #7: complex_3d .......................   Passed   30.83 sec
+      Start  8: convolutions_1d
+ 8/27 Test  #8: convolutions_1d ..................   Passed   13.07 sec
+      Start  9: convolutions_3d
+ 9/27 Test  #9: convolutions_3d ..................   Passed   12.37 sec
+      Start 10: derivatives_1d
+10/27 Test #10: derivatives_1d ...................   Passed   12.24 sec
+      Start 11: derivatives_3d
+11/27 Test #11: derivatives_3d ...................   Passed   12.31 sec
+      Start 12: function_map_1d
+12/27 Test #12: function_map_1d ..................   Passed   13.16 sec
+      Start 13: function_map_3d
+13/27 Test #13: function_map_3d ..................   Passed   13.74 sec
+      Start 14: gauss_1d
+14/27 Test #14: gauss_1d .........................   Passed   13.39 sec
+      Start 15: gauss_3d
+15/27 Test #15: gauss_3d .........................   Passed   13.30 sec
+      Start 16: grids_and_project_1d
+16/27 Test #16: grids_and_project_1d .............   Passed   13.56 sec
+      Start 17: grids_and_project_3d
+17/27 Test #17: grids_and_project_3d .............   Passed   14.17 sec
+      Start 18: kain_1d
+18/27 Test #18: kain_1d ..........................   Passed   14.26 sec
+      Start 19: kain_3d
+19/27 Test #19: kain_3d ..........................   Passed   23.70 sec
+      Start 20: mra_1d
+20/27 Test #20: mra_1d ...........................   Passed   13.06 sec
+      Start 21: mra_3d
+21/27 Test #21: mra_3d ...........................   Passed   12.20 sec
+      Start 22: projector1d
+22/27 Test #22: projector1d ......................   Passed   12.32 sec
+      Start 23: projector3d
+23/27 Test #23: projector3d ......................   Passed   11.93 sec
+      Start 24: time_evolution_1d
+24/27 Test #24: time_evolution_1d ................   Passed   15.39 sec
+      Start 25: time_evolution_3d
+25/27 Test #25: time_evolution_3d ................   Passed   16.16 sec
+      Start 26: trees_1d
+26/27 Test #26: trees_1d .........................   Passed   13.20 sec
+      Start 27: trees_3d
+27/27 Test #27: trees_3d .........................   Passed   12.14 sec
+
+100% tests passed out of 27
+
+Label Time Summary:
+amdi_3d                 =  99.12 sec*proc (1 test)
+amdi_extensions         =  27.40 sec*proc (1 test)
+arithmetics_1d          =  14.21 sec*proc (1 test)
+arithmetics_3d          =  13.96 sec*proc (1 test)
+basis                   =  15.42 sec*proc (1 test)
+complex_1d              =  13.90 sec*proc (1 test)
+complex_3d              =  30.83 sec*proc (1 test)
+convolutions_1d         =  13.07 sec*proc (1 test)
+convolutions_3d         =  12.37 sec*proc (1 test)
+derivatives_1d          =  12.24 sec*proc (1 test)
+derivatives_3d          =  12.31 sec*proc (1 test)
+function_map_1d         =  13.16 sec*proc (1 test)
+function_map_3d         =  13.74 sec*proc (1 test)
+gauss_1d                =  13.39 sec*proc (1 test)
+gauss_3d                =  13.30 sec*proc (1 test)
+grids_and_project_1d    =  13.56 sec*proc (1 test)
+grids_and_project_3d    =  14.17 sec*proc (1 test)
+integration             = 490.52 sec*proc (27 tests)
+kain_1d                 =  14.26 sec*proc (1 test)
+kain_3d                 =  23.70 sec*proc (1 test)
+mra_1d                  =  13.06 sec*proc (1 test)
+mra_3d                  =  12.20 sec*proc (1 test)
+projector1d             =  12.32 sec*proc (1 test)
+projector3d             =  11.93 sec*proc (1 test)
+time_evolution_1d       =  15.39 sec*proc (1 test)
+time_evolution_3d       =  16.16 sec*proc (1 test)
+trees_1d                =  13.20 sec*proc (1 test)
+trees_3d                =  12.14 sec*proc (1 test)
+
+Total Test time (real) = 490.60 sec
+exit 0
