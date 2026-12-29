@@ -16,6 +16,12 @@ The format is based on [Keep a Changelog], and this project adheres to [Semantic
 
 ## [Unreleased]
 
+### Added
+
+- `write_cube` writes a three-dimensional function tree to a Gaussian cube file.
+- `evaluate` in `vampyr1d`, `vampyr2d` and `vampyr3d` gives the values of a function tree
+  at many points, fast and in parallel.
+
 ## [0.2rc0]
 
 Second release candidate, major reVAMP of the API.
