@@ -16,6 +16,21 @@ The format is based on [Keep a Changelog], and this project adheres to [Semantic
 
 ## [Unreleased]
 
+### Added
+
+- `SeparableConvolution` (1D, 2D, 3D): convolution with a sum of separable terms with a
+  different 1D factor in each direction. Factors can be Gaussian sums, general 1D kernels
+  (`Kernel1D`, a 1D `FunctionTree`, a Python callable) or `None` for the exact identity
+  (`identity_depth`). Kernel builders `slater1d_gauss_exp`, `slater1d_function`,
+  `slater1d_kernel` (1D) and `slater1d_kernel_3d` (3D).
+- Partial products in 3D: `partial_dot` (3D x 2D -> 1D), `outer`, `outer_sum`, `add_outer`
+  (1D x 2D -> 3D), and the matching `line_mra` and `plane_mra`.
+- `GaussFunc` with one exponent per direction; a zero exponent makes the function constant in
+  that direction.
+
+These were introduced for strong magnetic fields, see E. Dinvay, arXiv:2612.41066. They need
+an MRCPP that contains `SeparableConvolution` and `partial_products.h`.
+
 ## [0.2rc0]
 
 Second release candidate, major reVAMP of the API.
