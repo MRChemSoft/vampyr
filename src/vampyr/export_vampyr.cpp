@@ -21,6 +21,7 @@
 #include "treebuilders/arithmetics.h"
 #include "treebuilders/grids.h"
 #include "treebuilders/maps.h"
+#include "treebuilders/partial.h"
 #include "treebuilders/project.h"
 #include "trees/trees.h"
 #include "trees/world.h"
@@ -66,6 +67,7 @@ template <int D> void bind_vampyr(py::module &mod) noexcept {
     treeMap<D>(sub_mod);
     derivatives<D>(sub_mod);
     convolutions<D>(sub_mod);
+    if constexpr (D == 3) partial_products(sub_mod);
 
     bind_advanced<D>(sub_mod);
 }
