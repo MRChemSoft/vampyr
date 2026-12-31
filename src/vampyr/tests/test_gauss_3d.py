@@ -138,7 +138,9 @@ def test_GaussFuncAnisotropic():
     r = [0.4, 0.1, -0.2]
     ref = 1.5 * np.exp(-sum(b * (x - x0) ** 2 for b, x, x0 in zip(beta, r, r0)))
     assert f(r) == pytest.approx(ref, rel=numprec)
-    assert f.squaredNorm() == pytest.approx(1.5**2 * np.prod([np.sqrt(np.pi / (2 * b)) for b in beta]), rel=numprec)
+    assert f.squaredNorm() == pytest.approx(
+        1.5**2 * np.prod([np.sqrt(np.pi / (2 * b)) for b in beta]), rel=numprec
+    )
 
 
 def test_GaussFuncZeroExponent():
@@ -158,6 +160,12 @@ def test_GaussFuncZeroExponent():
         assert tree(r) == pytest.approx(ref, abs=1.0e-5)
 
     def I(a, y0, L=8.0):
-        return 0.5 * np.sqrt(np.pi / a) * (erf(np.sqrt(a) * (L - y0)) + erf(np.sqrt(a) * (L + y0)))
+        return (
+            0.5
+            * np.sqrt(np.pi / a)
+            * (erf(np.sqrt(a) * (L - y0)) + erf(np.sqrt(a) * (L + y0)))
+        )
 
-    assert tree.integrate() == pytest.approx(16.0 * I(g, r0[1]) * I(g, r0[2]), rel=1.0e-6)
+    assert tree.integrate() == pytest.approx(
+        16.0 * I(g, r0[1]) * I(g, r0[2]), rel=1.0e-6
+    )
