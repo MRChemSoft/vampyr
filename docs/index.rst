@@ -19,6 +19,7 @@ Check out the :doc:`usage` section for further information, including how to :re
    :caption: Contents
 
    usage
+   separable_and_partial
    notebooks/introduction
    notebooks/function_representations
    notebooks/complex_functions
