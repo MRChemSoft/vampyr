@@ -1,0 +1,619 @@
+{
+ "mode": "full",
+ "config": {
+  "order": 5,
+  "box": 20,
+  "big_box": 32,
+  "scf_prec": 1e-05,
+  "scf_max_iter": 60,
+  "prod_prec": 1e-07,
+  "eps_poisson": 1e-06,
+  "poisson_check_factors": [
+   0.1
+  ],
+  "orbital_check_factor": 0.1,
+  "run_orbital_precision": true,
+  "run_larger_box": true,
+  "charge_tol": 1e-10,
+  "budgets": [
+   0.001,
+   0.0001,
+   1e-05
+  ],
+  "native_tols": [
+   10.0,
+   4.641588833612779,
+   2.154434690031884,
+   1.0,
+   0.464158883361278,
+   0.21544346900318845,
+   0.1,
+   0.04641588833612782,
+   0.021544346900318846,
+   0.01,
+   0.004641588833612782,
+   0.0021544346900318843,
+   0.001,
+   0.0004641588833612782,
+   0.00021544346900318867,
+   0.0001,
+   4.641588833612782e-05,
+   2.1544346900318867e-05,
+   1e-05,
+   4.641588833612782e-06,
+   2.1544346900318865e-06,
+   1e-06
+  ],
+  "per_decade": 2,
+  "sweep_repeats": 3,
+  "min_loss_level": 1e-16,
+  "final_repeats": 5,
+  "warmup": 1,
+  "refine": true,
+  "neg_check": true,
+  "tighter_poisson_recheck": 3
+ },
+ "environment": {
+  "python": "3.12.16 (main, Oct 26 2026, 11:52:02) [Clang 21.1.8 ]",
+  "executable": "<python-env>/bin/python",
+  "platform": "macOS-15.7.7-x86_64-i386-64bit",
+  "machine": "x86_64",
+  "processor": "i386",
+  "cpu_count": 8,
+  "omp_num_threads": "4",
+  "numpy": "2.5.5",
+  "vampyr_module": "<repo>/build/lib/python3.12/site-packages/vampyr/__init__.py",
+  "vampyr_extension": [],
+  "vampyr_version": "0.3a0",
+  "mrcpp_version_reported": "1.6.0-alpha",
+  "cpu_brand": "Intel(R) Core(TM) i5-8257U CPU @ 1.40GHz",
+  "vampyr_git": {
+   "path": "<repo>",
+   "commit": "698091ed33ae6b47b256195d1a96fe272c2f7a9e",
+   "branch": "amdi",
+   "dirty": true,
+   "describe": "698091e-dirty"
+  },
+  "mrcpp_source": "fetched pinned dependency (FetchContent, cmake/custom/fetch_mrcpp.cmake)",
+  "mrcpp_git": {
+   "path": "<repo>/build/_deps/mrcpp-src",
+   "commit": "8ea7876d458d67a45dbc84c95bdfc9ed062ce677",
+   "branch": "HEAD",
+   "dirty": false,
+   "describe": "v1.0.0-593-g8ea7876"
+  },
+  "cmake_CMAKE_BUILD_TYPE": "Release",
+  "cmake_CMAKE_CXX_COMPILER": "<python-env>/bin/c++",
+  "cmake_MRCPP_DIR": "MRCPP_DIR-NOTFOUND"
+ },
+ "commands": "<repo>/build/lib/python3.12/site-packages/vampyr/amdi_helium.py --mode full --out benchmarks/amdi_helium/results/full",
+ "reference": {
+  "scf": {
+   "order": 5,
+   "box": [
+    -20,
+    20
+   ],
+   "prec": 1e-05,
+   "max_iter": 60,
+   "thr_phi": 1e-05,
+   "thr_energy": 1.0000000000000002e-06,
+   "thr_norm": 1e-10,
+   "converged": true,
+   "n_iter": 13,
+   "history": [
+    {
+     "iter": 0,
+     "E_orb": -0.9266490152491431,
+     "dE": -0.3634899421582354,
+     "d_phi": 0.3071797001437978,
+     "raw_norm": 1.1820290546007204,
+     "norm_err": 2.220446049250313e-16
+    },
+    {
+     "iter": 1,
+     "E_orb": -0.9344412060752747,
+     "dE": -0.007792190826131584,
+     "d_phi": 0.043739399582259864,
+     "raw_norm": 0.9661817956393144,
+     "norm_err": 6.661338147750939e-16
+    },
+    {
+     "iter": 2,
+     "E_orb": -0.9258564505810316,
+     "dE": 0.00858475549424309,
+     "d_phi": 0.023078958399106442,
+     "raw_norm": 0.9791447926597548,
+     "norm_err": 1.2212453270876722e-15
+    },
+    {
+     "iter": 3,
+     "E_orb": -0.9208761237740302,
+     "dE": 0.004980326807001445,
+     "d_phi": 0.009134801823783687,
+     "raw_norm": 0.9912613398722133,
+     "norm_err": 2.220446049250313e-16
+    },
+    {
+     "iter": 4,
+     "E_orb": -0.9189552143014015,
+     "dE": 0.0019209094726286846,
+     "d_phi": 0.003175451171033276,
+     "raw_norm": 0.9968286279326397,
+     "norm_err": 1.4432899320127035e-15
+    },
+    {
+     "iter": 5,
+     "E_orb": -0.9182922280859804,
+     "dE": 0.0006629862154210464,
+     "d_phi": 0.0010662920630368545,
+     "raw_norm": 0.9989033512850349,
+     "norm_err": 1.2212453270876722e-15
+    },
+    {
+     "iter": 6,
+     "E_orb": -0.9180690365273565,
+     "dE": 0.00022319155862393636,
+     "d_phi": 0.00035830101939778746,
+     "raw_norm": 0.9996249386351825,
+     "norm_err": 1.7763568394002505e-15
+    },
+    {
+     "iter": 7,
+     "E_orb": -0.9179938357564716,
+     "dE": 7.520077088485344e-05,
+     "d_phi": 0.00012140894453584061,
+     "raw_norm": 0.9998716403473481,
+     "norm_err": 7.771561172376096e-16
+    },
+    {
+     "iter": 8,
+     "E_orb": -0.9179683327798243,
+     "dE": 2.5502976647384656e-05,
+     "d_phi": 4.144517501125025e-05,
+     "raw_norm": 0.9999559084229461,
+     "norm_err": 1.5543122344752192e-15
+    },
+    {
+     "iter": 9,
+     "E_orb": -0.9179596305336635,
+     "dE": 8.70224616078552e-06,
+     "d_phi": 1.4219480938021754e-05,
+     "raw_norm": 0.9999847762782663,
+     "norm_err": 2.220446049250313e-16
+    },
+    {
+     "iter": 10,
+     "E_orb": -0.9179566478385306,
+     "dE": 2.9826951328804086e-06,
+     "d_phi": 4.893359054888725e-06,
+     "raw_norm": 0.9999946940808296,
+     "norm_err": 3.3306690738754696e-16
+    },
+    {
+     "iter": 11,
+     "E_orb": -0.9179556223956813,
+     "dE": 1.0254428493006174e-06,
+     "d_phi": 1.6870719595888323e-06,
+     "raw_norm": 0.9999981088185225,
+     "norm_err": 2.220446049250313e-16
+    },
+    {
+     "iter": 12,
+     "E_orb": -0.9179552691531854,
+     "dE": 3.5324249592072476e-07,
+     "d_phi": 5.822774748686629e-07,
+     "raw_norm": 0.9999992862410609,
+     "norm_err": 1.5543122344752192e-15
+    }
+   ],
+   "orbital_energy": -0.9179552691531854,
+   "J11_scf": 1.0257690357877538,
+   "E_total": -2.8616795740941248,
+   "final_d_phi": 5.822774748686629e-07,
+   "final_dE": 3.5324249592072476e-07,
+   "final_norm_err": 1.5543122344752192e-15,
+   "n_roots": 8,
+   "root_scale": -4,
+   "time_s": 141.5018703300011
+  },
+  "density": {
+   "prod_prec": 1e-07,
+   "phi_squared_norm_raw": 1.000000000000003,
+   "N_raw": 1.9999999999998825,
+   "scale_factor": 1.0,
+   "N0": 1.9999999999998825,
+   "valid": true
+  },
+  "poisson_setup_time_s": 0.24993664100475144,
+  "E_ref": 2.0515381391709497,
+  "J11": 1.0257690695854749,
+  "factor_check_EH_minus_2J11": 0.0,
+  "rho0_counts": {
+   "n_nodes": 3080,
+   "n_leaves": 2696,
+   "n_roots": 8,
+   "n_independent_coefs": 4658688,
+   "n_stored_coefs": 5322240
+  },
+  "rho0_norm": 0.8731639184136288,
+  "rho0_file": "<repo>/benchmarks/amdi_helium/results/full/rho0.tree"
+ },
+ "reference_valid": true,
+ "convergence": {
+  "poisson": [
+   {
+    "eps": 1e-07,
+    "E": 2.0515381444935334,
+    "dE_vs_main": 5.3225837071124715e-09
+   }
+  ],
+  "product_precision": {
+   "prod_prec": 1e-08,
+   "E": 2.0515381391717584,
+   "dE_vs_main": 8.08686451136964e-13,
+   "N_raw": 1.9999999999998812
+  },
+  "orbital_precision": {
+   "settings": {
+    "prec": 1.0000000000000002e-06,
+    "box": 20
+   },
+   "scf_converged": true,
+   "n_iter": 15,
+   "E_total": -2.861679993209063,
+   "E": 2.0515375676052576,
+   "dE_vs_main": -5.715656921090329e-07,
+   "N_raw": 1.999999999999879,
+   "time_s": 772.2368417609978
+  },
+  "larger_box": {
+   "settings": {
+    "prec": 1e-05,
+    "box": 32
+   },
+   "scf_converged": true,
+   "n_iter": 13,
+   "E_total": -2.8616799347855535,
+   "E": 2.0515383584631857,
+   "dE_vs_main": 2.1929223592564995e-07,
+   "N_raw": 1.999999999999863,
+   "time_s": 136.51363856000535
+  },
+  "max_reference_change": 5.715656921090329e-07,
+  "supported_budgets": [
+   0.001,
+   0.0001,
+   1e-05
+  ],
+  "numerical_floor": 5.715656921090329e-07
+ },
+ "budgets_used": [
+  0.001,
+  0.0001,
+  1e-05
+ ],
+ "topology_comparison": {
+  "first_divergent_merge": 0,
+  "path_lengths": [
+   384,
+   384
+  ],
+  "identical_paths": false,
+  "checkpoint_overlap": [
+   {
+    "k": 0,
+    "jaccard": 1.0
+   },
+   {
+    "k": 48,
+    "jaccard": 0.3333333333333333
+   },
+   {
+    "k": 51,
+    "jaccard": 0.3076923076923077
+   },
+   {
+    "k": 62,
+    "jaccard": 0.24
+   },
+   {
+    "k": 96,
+    "jaccard": 0.3333333333333333
+   },
+   {
+    "k": 129,
+    "jaccard": 0.449438202247191
+   },
+   {
+    "k": 192,
+    "jaccard": 0.6
+   },
+   {
+    "k": 230,
+    "jaccard": 0.9166666666666666
+   },
+   {
+    "k": 241,
+    "jaccard": 1.0
+   },
+   {
+    "k": 254,
+    "jaccard": 0.9766536964980544
+   },
+   {
+    "k": 269,
+    "jaccard": 0.9925925925925926
+   },
+   {
+    "k": 273,
+    "jaccard": 1.0
+   },
+   {
+    "k": 283,
+    "jaccard": 0.9721254355400697
+   },
+   {
+    "k": 307,
+    "jaccard": 0.9806451612903225
+   },
+   {
+    "k": 314,
+    "jaccard": 0.9810725552050473
+   },
+   {
+    "k": 320,
+    "jaccard": 1.0
+   },
+   {
+    "k": 322,
+    "jaccard": 1.0
+   },
+   {
+    "k": 326,
+    "jaccard": 1.0
+   },
+   {
+    "k": 328,
+    "jaccard": 1.0
+   },
+   {
+    "k": 329,
+    "jaccard": 1.0
+   },
+   {
+    "k": 334,
+    "jaccard": 0.9940298507462687
+   },
+   {
+    "k": 336,
+    "jaccard": 1.0
+   },
+   {
+    "k": 337,
+    "jaccard": 1.0
+   },
+   {
+    "k": 342,
+    "jaccard": 1.0
+   },
+   {
+    "k": 344,
+    "jaccard": 1.0
+   },
+   {
+    "k": 345,
+    "jaccard": 1.0
+   },
+   {
+    "k": 346,
+    "jaccard": 1.0
+   },
+   {
+    "k": 350,
+    "jaccard": 1.0
+   },
+   {
+    "k": 352,
+    "jaccard": 1.0
+   },
+   {
+    "k": 354,
+    "jaccard": 1.0
+   },
+   {
+    "k": 359,
+    "jaccard": 1.0
+   },
+   {
+    "k": 361,
+    "jaccard": 1.0
+   },
+   {
+    "k": 365,
+    "jaccard": 1.0
+   },
+   {
+    "k": 366,
+    "jaccard": 1.0
+   },
+   {
+    "k": 372,
+    "jaccard": 0.9946380697050938
+   },
+   {
+    "k": 376,
+    "jaccard": 1.0
+   },
+   {
+    "k": 377,
+    "jaccard": 1.0
+   },
+   {
+    "k": 381,
+    "jaccard": 1.0
+   },
+   {
+    "k": 384,
+    "jaccard": 1.0
+   }
+  ]
+ },
+ "identity_check": {
+  "native_tol0_E": 2.0515381391709497,
+  "amdi_k0_E": 2.0515381391709497,
+  "diff": 0.0,
+  "E_ref": 2.0515381391709497,
+  "native0_minus_ref": 0.0
+ },
+ "poisson_recheck": [
+  {
+   "method": "native",
+   "param": 0.0001,
+   "dE_main": -4.440892098500626e-16,
+   "dE_tight": 1.8971491044794675e-12,
+   "change": 1.8975931936893176e-12,
+   "eps_tight": 1e-07
+  },
+  {
+   "method": "native",
+   "param": 0.018656635785769128,
+   "dE_main": -2.9568218180564543e-06,
+   "dE_tight": -2.9592298482761237e-06,
+   "change": -2.4080302196693992e-09,
+   "eps_tight": 1e-07
+  },
+  {
+   "method": "native",
+   "param": 0.07742636826811274,
+   "dE_main": 0.08359309623946753,
+   "dE_tight": 0.08359308962856371,
+   "change": -6.610903824366687e-09,
+   "eps_tight": 1e-07
+  },
+  {
+   "method": "amdi",
+   "param": 51,
+   "dE_main": -4.440892098500626e-16,
+   "dE_tight": 0.0,
+   "change": 4.440892098500626e-16,
+   "eps_tight": 1e-07
+  },
+  {
+   "method": "amdi",
+   "param": 346,
+   "dE_main": 9.202953510367706e-09,
+   "dE_tight": 9.163245717758173e-09,
+   "change": -3.97077926095335e-11,
+   "eps_tight": 1e-07
+  },
+  {
+   "method": "amdi",
+   "param": 384,
+   "dE_main": 0.08359309623946753,
+   "dE_tight": 0.08359308962856371,
+   "change": -6.610903824366687e-09,
+   "eps_tight": 1e-07
+  }
+ ],
+ "error_floor": 5.715656921090329e-07,
+ "paths": {
+  "amdi": {
+   "checkpoints": [
+    0,
+    48,
+    51,
+    62,
+    96,
+    129,
+    192,
+    230,
+    241,
+    254,
+    269,
+    273,
+    283,
+    307,
+    314,
+    320,
+    322,
+    326,
+    328,
+    329,
+    334,
+    336,
+    337,
+    342,
+    344,
+    345,
+    346,
+    350,
+    352,
+    354,
+    359,
+    361,
+    365,
+    366,
+    372,
+    376,
+    377,
+    381,
+    384
+   ],
+   "n_path": 384,
+   "sigma": 1.4595684163985842e-07,
+   "full_path_time_s": 0.2025991359987529,
+   "rank_time_s": 0.11464713299938012,
+   "graph_time_s": 0.05045758899359498
+  },
+  "normonly": {
+   "checkpoints": [
+    0,
+    93,
+    96,
+    134,
+    173,
+    192,
+    210,
+    230,
+    241,
+    254,
+    269,
+    273,
+    283,
+    307,
+    314,
+    320,
+    322,
+    326,
+    328,
+    329,
+    334,
+    336,
+    337,
+    342,
+    344,
+    345,
+    346,
+    350,
+    352,
+    354,
+    359,
+    361,
+    365,
+    366,
+    372,
+    376,
+    377,
+    381,
+    384
+   ],
+   "n_path": 384,
+   "sigma": 1.4595684163985842e-07,
+   "full_path_time_s": 0.16716847899078857,
+   "rank_time_s": 0.11712423300195951,
+   "graph_time_s": 0.028045282000675797
+  }
+ },
+ "wall_time_s": 5275.248062451006
+}

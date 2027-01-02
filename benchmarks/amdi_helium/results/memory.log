@@ -1,0 +1,7 @@
+native   0.018214475363959454  cand nodes    200  V nodes    392  peak +   42.2 MiB (candidate)  +  217.0 MiB (total)  dE=-2.96e-06
+amdi            360  cand nodes    200  V nodes    392  peak +   45.2 MiB (candidate)  +  219.1 MiB (total)  dE=-2.96e-06
+normonly        359  cand nodes    208  V nodes    392  peak +   45.2 MiB (candidate)  +  219.1 MiB (total)  dE=-2.79e-06
+native   0.04641588833612782  cand nodes    136  V nodes    584  peak +   42.3 MiB (candidate)  +  239.0 MiB (total)  dE=-6.18e-04
+amdi            368  cand nodes    136  V nodes    584  peak +   45.2 MiB (candidate)  +  241.2 MiB (total)  dE=-6.18e-04
+native   0.021544346900318846  cand nodes    200  V nodes    392  peak +   42.3 MiB (candidate)  +  216.9 MiB (total)  dE=-2.96e-06
+native          0.0  cand nodes   3080  V nodes    392  peak +   42.3 MiB (candidate)  +  256.0 MiB (total)  dE=+0.00e+00

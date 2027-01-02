@@ -1,0 +1,2 @@
+# csv.writer emits RFC 4180 CRLF row terminators; keep the archived data byte-identical
+*.csv -whitespace

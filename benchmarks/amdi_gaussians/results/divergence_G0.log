@@ -1,0 +1,35 @@
+[G0] D=2.0 u=[np.float64(1.0), np.float64(0.0), np.float64(0.0)]: N0-2=-5.02e-13  E0=1.550306131631  E_ex=1.550306133181  dE=-1.55e-09  Vrms=1.30e-06  nodes=4840
+order-independence check: {'n_nodes': 344, 'n_steps': 25, 'n_permutations': 5, 'identical': True, 'n_disagreements_on_small_tree': 9}
+walk: 604 states, 257 disagreements, matches archived eta=0 path: None
+== state k=0 (first): eta0 -> (-2, 1, -2, -2), eta1 -> (-2, 1, 1, -2)  [symmetry-equivalent sites (tied score)]
+  state k=0: T has 4840 nodes, E_T(main)=1.5503061316309  (99.6s)
+    eta0       (-2, 1, -2, -2)  |drho|=8.477e-19  dE_mT=+0.000e+00  identity=+1.731e-34  |dV|=0.000e+00  N-2=-5.0e-13
+    eta1       (-2, 1, 1, -2)  |drho|=8.477e-19  dE_mT=+0.000e+00  identity=-1.141e-35  |dV|=0.000e+00  N-2=-5.0e-13
+    q25_rank115 (0, 0, 1, -3)  |drho|=6.654e-10  dE_mT=+0.000e+00  identity=-2.518e-21  |dV|=2.568e-16  N-2=-5.0e-13
+    q50_rank230 (-2, -1, 0, 1)  |drho|=1.458e-09  dE_mT=+0.000e+00  identity=+1.049e-24  |dV|=1.214e-26  N-2=-5.0e-13
+    q75_rank344 (2, -5, 0, -2)  |drho|=4.526e-09  dE_mT=+0.000e+00  identity=+9.306e-20  |dV|=4.931e-15  N-2=-5.0e-13
+    q100_rank459 (1, -2, -2, -2)  |drho|=3.084e-08  dE_mT=-2.220e-16  identity=+1.338e-20  |dV|=3.853e-16  N-2=-5.0e-13
+== state k=1 (first): eta0 -> (-2, 1, -2, 1), eta1 -> (-2, 1, 1, -2)  [symmetry-equivalent sites (tied score)]
+  state k=1: T has 4832 nodes, E_T(main)=1.5503061316309  (104.9s)
+    eta0       (-2, 1, -2, 1)  |drho|=8.477e-19  dE_mT=+0.000e+00  identity=+2.075e-34  |dV|=0.000e+00  N-2=-5.0e-13
+    eta1       (-2, 1, 1, -2)  |drho|=8.477e-19  dE_mT=+0.000e+00  identity=-1.141e-35  |dV|=0.000e+00  N-2=-5.0e-13
+== state k=4 (first): eta0 -> (-2, -1, -2, -2), eta1 -> (-2, -1, -2, 1)  [symmetry-equivalent sites (tied score)]
+  state k=4: T has 4808 nodes, E_T(main)=1.5503061316309  (102.9s)
+    eta0       (-2, -1, -2, -2)  |drho|=2.554e-15  dE_mT=+0.000e+00  identity=+4.160e-31  |dV|=0.000e+00  N-2=-5.0e-13
+    eta1       (-2, -1, -2, 1)  |drho|=2.554e-15  dE_mT=+0.000e+00  identity=-2.409e-32  |dV|=0.000e+00  N-2=-5.0e-13
+== state k=151 (first after 25%): eta0 -> (-1, -1, 1, -2), eta1 -> (2, -2, -1, -3)  [different decision]
+  state k=151: T has 3632 nodes, E_T(main)=1.5503061316309  (97.6s)
+    eta0       (-1, -1, 1, -2)  |drho|=8.111e-10  dE_mT=+0.000e+00  identity=+1.321e-22  |dV|=5.385e-22  N-2=-5.0e-13
+    eta1       (2, -2, -1, -3)  |drho|=8.985e-10  dE_mT=+0.000e+00  identity=+3.298e-20  |dV|=4.335e-15  N-2=-5.0e-13
+== state k=312 (first after 50%): eta0 -> (-1, 0, 1, 1), eta1 -> (2, -2, 0, -2)  [different decision]
+  state k=312: T has 2344 nodes, E_T(main)=1.5503061316309  (94.5s)
+    eta0       (-1, 0, 1, 1)  |drho|=2.695e-09  dE_mT=+0.000e+00  identity=+1.229e-21  |dV|=3.594e-21  N-2=-5.0e-13
+    eta1       (2, -2, 0, -2)  |drho|=3.297e-09  dE_mT=+2.220e-16  identity=-9.820e-20  |dV|=6.142e-15  N-2=-5.0e-13
+== state k=454 (first after 75%): eta0 -> (1, 0, 0, -1), eta1 -> (1, 0, 0, 0)  [symmetry-equivalent sites (tied score)]
+  state k=454: T has 1208 nodes, E_T(main)=1.5503061316309  (88.8s)
+    eta0       (1, 0, 0, -1)  |drho|=1.688e-08  dE_mT=+0.000e+00  identity=-2.781e-19  |dV|=4.884e-15  N-2=-5.0e-13
+    eta1       (1, 0, 0, 0)  |drho|=1.688e-08  dE_mT=+2.220e-16  identity=-1.479e-19  |dV|=5.274e-15  N-2=-5.0e-13
+done in 2197s -> benchmarks/amdi_gaussians/results/divergence_G0
+[G0] D=2.0 u=[np.float64(1.0), np.float64(0.0), np.float64(0.0)]: N0-2=-5.02e-13  E0=1.550306131631  E_ex=1.550306133181  dE=-1.55e-09  Vrms=1.30e-06  nodes=4840
+== identity pass, state k=0
+sh: line 1: 44357 Terminated: 15          <python-env>/bin/python -m vampyr.amdi_divergence --identity-pass --gaussian G0 --states 0 --out benchmarks/amdi_gaussians/results/divergence_G0

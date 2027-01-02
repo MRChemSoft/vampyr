@@ -4,6 +4,7 @@ dependencies:
   - cmake
   - cxx-compiler
   - eigen
+  - matplotlib-base
   #- mrcpp
   - ninja
   - numpy
@@ -12,3 +13,4 @@ dependencies:
   - pytest
   - pytest-cov
   - python >=3.8
+  - scipy
