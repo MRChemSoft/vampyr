@@ -6,6 +6,18 @@ absolute error, compared with VAMPyR's native `FunctionTree.crop`?
 
 Scope: frozen-orbital helium Hartree benchmark of AMDI pruning against native VAMPyR crop.
 
+## How to cite AMDI
+
+If you use the graph-guided AMDI algorithm, please cite
+C. Tantardini, S. R. Jensen, R. Di Remigio Eikås and J. H. Beck,
+[*State-Dependent Diffusion Operators on Adaptive Multiresolution Trees*](https://arxiv.org/abs/2610.01809),
+arXiv:2610.01809 [math.NA] (2026), DOI [10.48550/arXiv.2610.01809](https://doi.org/10.48550/arXiv.2610.01809).
+Corresponding author: Christian Tantardini <christiantantardini@ymail.com>.
+The first graph-guided selection in a Python process (`amdi_graph.rank_collapses` or `rank_full_rebuild` with
+`eta != 0`, `amdi_divergence.state_ranking`, `amdi_gaussians.rank_coulomb` with `use_graph=True`) prints this
+reference once to stderr (`src/vampyr/amdi_citation.py`); stdout, native crop and the `eta=0` norm-only control are
+unaffected. Archived logs predate the notice.
+
 ## Code
 
 | file | content |

@@ -40,6 +40,7 @@ from scipy.stats import rankdata
 from vampyr import vampyr3d as vp
 from vampyr import amdi_graph as ag
 from vampyr import amdi_helium as ah
+from vampyr.amdi_citation import notify_amdi_use
 
 FOUR_PI = ah.FOUR_PI
 Q = (1.0, 1.0)
@@ -185,6 +186,8 @@ def percentile_rank(x):
 
 def rank_coulomb(graph, cj, use_graph, max_merges=None):
     """Greedy path: smallest score pruned first. score = pr(c_R) or (pr(c_R) + pr(d_R))/2. Ties: finer level, translation."""
+    if use_graph:
+        notify_amdi_use()  # graph-guided arm only; the Coulomb-only control stays silent
     t0 = time.perf_counter()
     elig = set(graph.eligible_parents())
     d2c = {}

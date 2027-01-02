@@ -39,6 +39,7 @@ import numpy as np
 from vampyr import vampyr3d as vp
 from vampyr import amdi_graph as ag
 from vampyr import amdi_helium as ah
+from vampyr.amdi_citation import notify_amdi_use
 
 EPS_MACH = np.finfo(float).eps
 log = ah.log
@@ -52,7 +53,9 @@ def state_ranking(graph):
 
     Same quantities and the same deterministic tie rule as ``ag.rank_collapses``:
     order by (s_R, finer level first, lexicographic translation).
+    The eta=1 ranking is graph-guided AMDI use and shows the citation notice once per process.
     """
+    notify_amdi_use()
     rows = []
     for p in graph.eligible_parents():
         p2, d2 = graph.scores(p)

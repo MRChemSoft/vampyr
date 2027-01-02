@@ -26,6 +26,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from vampyr.amdi_citation import notify_amdi_use
+
 
 def maxrss_bytes():
     r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
@@ -74,6 +76,10 @@ def driver(outdir, repeats):
     configs = [(f["method"], f["param"], f.get("roles", [])) for f in final]
     rows = []
     for method, param, roles in configs:
+        if method == "amdi":
+            # workers run graph-guided AMDI with captured output: show the notice here, once, to the person
+            # running the driver; the worker protocol (RESULT line on stdout) is unchanged
+            notify_amdi_use()
         res = []
         for _ in range(repeats):
             p = subprocess.run([sys.executable, "-m", "vampyr.amdi_memory", "--worker", str(outdir), method, str(param)],

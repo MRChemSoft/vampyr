@@ -6,6 +6,18 @@ The phase-1 helium diagnostics are documented in `benchmarks/amdi_helium/README.
 Results: full run of 2026-12-27 (`results/full/`), smoke run (`results/smoke/`), phase-3 gate on G0
 (`results/divergence_G0_corrected/`). Code on top of the helium commit `d4be4b9` on branch `amdi`.
 
+## How to cite AMDI
+
+If you use the graph-guided AMDI algorithm, please cite
+C. Tantardini, S. R. Jensen, R. Di Remigio Eikås and J. H. Beck,
+[*State-Dependent Diffusion Operators on Adaptive Multiresolution Trees*](https://arxiv.org/abs/2610.01809),
+arXiv:2610.01809 [math.NA] (2026), DOI [10.48550/arXiv.2610.01809](https://doi.org/10.48550/arXiv.2610.01809).
+Corresponding author: Christian Tantardini <christiantantardini@ymail.com>.
+The first graph-guided selection in a Python process (`amdi_graph.rank_collapses` or `rank_full_rebuild` with
+`eta != 0`, `amdi_divergence.state_ranking`, `amdi_gaussians.rank_coulomb` with `use_graph=True`) prints this
+reference once to stderr (`src/vampyr/amdi_citation.py`); stdout, native crop and the `eta=0` norm-only control are
+unaffected. Archived logs predate the notice.
+
 ## Quickstart (tested on macOS from a fresh clone)
 
 Requirements: macOS with Git, Xcode Command Line Tools and Conda; network access for CMake to fetch the pinned MRCPP

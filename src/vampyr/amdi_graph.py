@@ -35,6 +35,8 @@ import time
 
 import numpy as np
 
+from vampyr.amdi_citation import notify_amdi_use
+
 FLAG_END = 1
 FLAG_ROOT = 2
 FLAG_BRANCH = 4
@@ -172,9 +174,13 @@ def rank_collapses(graph, eta=1.0, max_merges=None, max_loss=None):
     path entries: parent key, score s_R, p_R^2, d_R^2 (dimensionless).
     Stops after max_merges collapses, or before the cumulative dimensionless
     projection loss would exceed max_loss, or when nothing is eligible.
+    eta != 0 is the graph-guided AMDI selection and shows the citation notice
+    once per process; eta = 0 (norm-only control) stays silent.
     """
     t0 = time.perf_counter()
     eta2 = float(eta) ** 2
+    if eta2 != 0.0:
+        notify_amdi_use()
     heap = []
     version = np.zeros(graph.n, dtype=np.int64)
 
@@ -227,6 +233,8 @@ def rank_collapses(graph, eta=1.0, max_merges=None, max_loss=None):
 def rank_full_rebuild(graph, eta=1.0, max_merges=None):
     """Test oracle: rescore every eligible family from scratch at each step."""
     eta2 = float(eta) ** 2
+    if eta2 != 0.0:
+        notify_amdi_use()
     path = []
     while max_merges is None or len(path) < max_merges:
         cands = []
